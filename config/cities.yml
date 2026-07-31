@@ -1,0 +1,89 @@
+# Monitored cities. Coordinates are city-centre reference points used for the
+# CAMS/ERA5 grid lookup, not a specific CPCB monitoring station.
+history_start: "2023-01-01"
+
+cities:
+  - id: DEL
+    name: Delhi
+    state: Delhi
+    lat: 28.6139
+    lon: 77.2090
+    population_m: 32.9
+    grap_region: true      # subject to the NCR Graded Response Action Plan
+  - id: MUM
+    name: Mumbai
+    state: Maharashtra
+    lat: 19.0760
+    lon: 72.8777
+    population_m: 21.3
+    grap_region: false
+  - id: KOL
+    name: Kolkata
+    state: West Bengal
+    lat: 22.5726
+    lon: 88.3639
+    population_m: 15.1
+    grap_region: false
+  - id: BLR
+    name: Bengaluru
+    state: Karnataka
+    lat: 12.9716
+    lon: 77.5946
+    population_m: 13.6
+    grap_region: false
+  - id: CHE
+    name: Chennai
+    state: Tamil Nadu
+    lat: 13.0827
+    lon: 80.2707
+    population_m: 11.5
+    grap_region: false
+  - id: HYD
+    name: Hyderabad
+    state: Telangana
+    lat: 17.3850
+    lon: 78.4867
+    population_m: 10.5
+    grap_region: false
+  - id: AMD
+    name: Ahmedabad
+    state: Gujarat
+    lat: 23.0225
+    lon: 72.5714
+    population_m: 8.6
+    grap_region: false
+  - id: PUN
+    name: Pune
+    state: Maharashtra
+    lat: 18.5204
+    lon: 73.8567
+    population_m: 7.2
+    grap_region: false
+  - id: LKO
+    name: Lucknow
+    state: Uttar Pradesh
+    lat: 26.8467
+    lon: 80.9462
+    population_m: 4.0
+    grap_region: false
+  - id: JAI
+    name: Jaipur
+    state: Rajasthan
+    lat: 26.9124
+    lon: 75.7873
+    population_m: 4.1
+    grap_region: false
+  - id: PAT
+    name: Patna
+    state: Bihar
+    lat: 25.5941
+    lon: 85.1376
+    population_m: 2.6
+    grap_region: false
+  - id: GGN
+    name: Gurugram
+    state: Haryana
+    lat: 28.4595
+    lon: 77.0266
+    population_m: 1.6
+    grap_region: true

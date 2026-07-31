@@ -1,0 +1,210 @@
+# VAYU — Urban Air Quality Intelligence
+
+An end-to-end analytics platform for Indian urban air quality: it ingests hourly
+atmospheric-composition and weather data for 12 cities, computes India's official
+**CPCB National Air Quality Index** from raw pollutant concentrations, models the
+health-exposure and regulatory burden, and issues a next-day forecast with
+calibrated exceedance alerts.
+
+Air quality is India's largest environmental health problem, and the operational
+question is not "how bad was last year" — it is **"is tomorrow bad enough to act
+on"**, since GRAP restrictions and school advisories in Delhi-NCR are announced
+the evening before they take effect. This project is built around that decision.
+
+```bash
+pip install -e .
+vayu run          # ingest -> build -> test -> model -> forecast -> report
+open reports/dashboard.html
+```
+
+---
+
+## What it does
+
+| Layer | What happens |
+|---|---|
+| **Ingest** | Keyless Open-Meteo APIs — CAMS atmospheric composition (6 pollutants) and ERA5 reanalysis (8 weather variables), hourly, chunked by city-year with retry/backoff and incremental caching to immutable Parquet. |
+| **Warehouse** | DuckDB star schema built by ordered, dependency-numbered `.sql` models: staging → hourly fact → daily fact → dimensional marts. |
+| **Domain logic** | Full CPCB NAQI implementation — six pollutant sub-indices, piecewise-linear breakpoint interpolation, pollutant-specific averaging windows, the ≥3-pollutant publication rule, and the 16:00 IST bulletin convention. |
+| **Data quality** | 23 declarative checks (dbt-style `unique` / `not_null` / `accepted_values` / `relationships`, plus domain and range checks). ERROR severity blocks the pipeline. |
+| **Analytics** | Health-exposure marts (WHO 2021 vs India NAAQS), GRAP regulatory-trigger burden, seasonality, and a dust-vs-combustion decomposition. |
+| **Forecasting** | Walk-forward backtested next-day AQI regression **plus a separate exceedance-alert classifier**, then live scoring against the current CAMS/ECMWF forecast. |
+| **Delivery** | Self-contained HTML dashboard (no CDN, works offline) and a `vayu` CLI. |
+
+**Scale:** 376,704 hourly observations · 15,696 city-days · 12 cities · 10 states ·
+Jan 2023 – present.
+
+---
+
+## Three findings worth reading
+
+### 1. The point forecast is barely worth running — the alert head is
+
+Walk-forward backtest, expanding window, 8 folds, strictly time-ordered:
+
+| Model | MAE | RMSE | R² | Skill vs persistence | Category acc. | Severe recall |
+|---|---|---|---|---|---|---|
+| GBM + weather forecast | **35.9** | 87.1 | 0.68 | **+6.7%** | 73.6% | 0.34 |
+| GBM, observed only | 37.2 | 89.1 | 0.66 | +2.0% | 72.2% | 0.33 |
+| Persistence | 37.7 | 87.6 | 0.66 | — | 73.0% | **0.60** |
+| Climatology | 60.1 | 130.9 | 0.20 | −64% | 58.6% | 0.11 |
+
+Gradient boosting beats "tomorrow looks like today" by only 6.7% on mean error —
+and because it is fit to minimise mean error, it **shrinks toward the middle of
+the distribution and is markedly worse than persistence on the rare severe days**
+(recall 0.34 vs 0.60). Those are precisely the days a forecast exists to catch.
+
+Reporting only the MAE table would have hidden that entirely.
+
+The fix is a second head: a dedicated classifier on the exceedance event, with
+its decision threshold tuned on a temporal hold-out carved from the end of each
+training window (never on the test fold) to hit a target recall of 85%.
+
+| Event | Base rate | Alert recall | Precision | ROC-AUC | Persistence recall |
+|---|---|---|---|---|---|
+| AQI ≥ 201 (Poor) | 25% | **0.83** | 0.77 | 0.95 | 0.77 |
+| AQI ≥ 401 (Severe) | 2% | **0.94** | 0.41 | 0.98 | 0.73 |
+
+Severe-day recall goes from 0.34 (regression) to **0.94**, against 0.73 for
+persistence — at a 13% alert rate. Precision of 0.41 is the deliberate trade:
+a missed Stage III/IV warning leaves schools and construction sites with no
+notice, a false alarm costs a day of avoidable caution.
+
+### 2. A third of Delhi's summer index is wind-blown dust, not combustion
+
+Recomputing the NAQI with PM10 withheld separates the coarse mineral fraction
+from combustion-driven pollution:
+
+| Season | Full NAQI | NAQI excl. PM10 | Dust-dominated days |
+|---|---|---|---|
+| Summer | 290 | **220** | 173 |
+| Monsoon | 240 | 211 | 91 |
+| Winter | 229 | 229 | 0 |
+| Post-monsoon | 226 | 226 | 1 |
+
+Winter pollution is *entirely* combustion-driven — withholding PM10 changes
+nothing. Pre-monsoon pollution is ~70 index points of Thar desert dust. That
+distinction matters for policy: no amount of vehicle or industrial control acts
+on wind-blown dust, so the two seasons need different instruments.
+
+### 3. Every city in the study exceeds WHO guidance, but they fail differently
+
+Mean PM2.5 (µg/m³) against the WHO 2021 annual guideline of 5 and India's own
+NAAQS limit of 40: Gurugram 86, Delhi 74, Patna 60, Lucknow 57, Kolkata 57 —
+all breaching the national standard — down to Bengaluru 21 and Chennai 22, which
+clear NAAQS but still sit at 4× WHO guidance. The five worst are all in the
+Indo-Gangetic plain, whose topography and winter meteorology trap emissions
+regardless of local source strength.
+
+---
+
+## Honest limitations
+
+**These are modelled concentrations, not station readings.** CAMS is a ~40 km
+global chemical-transport model. It resolves regional dust transport well but
+smooths the intense, local winter build-up in the Indo-Gangetic plain, so
+absolute winter PM2.5 runs below CPCB station values and pre-monsoon PM10 runs
+above them. In this dataset that is enough to place Delhi's modelled seasonal
+peak in summer rather than post-monsoon — the PM10 decomposition above moves it
+back to winter, which is the correct ordering. **Do not quote the absolute
+values as station-equivalent.** Rankings, seasonal structure, and forecast skill
+are unaffected, because the forecast is evaluated against the same source it is
+trained on.
+
+**The exposure mart reports person-days above guideline, not attributable
+mortality.** Converting concentration to deaths needs a concentration–response
+function and local baseline disease rates this project does not have.
+
+**The `gbm_plus_wx_forecast` backtest uses ERA5 reanalysis for tomorrow's
+weather**, i.e. a *perfect* weather forecast. It is an upper bound on what the
+weather input can contribute — which is why `gbm_observed` is reported beside it
+as the leakage-free floor. The gap between the two (+4.7 points of skill) is the
+value a real NWP forecast could add at best.
+
+---
+
+## Architecture
+
+```
+config/cities.yml          city registry (coords, population, GRAP membership)
+         │
+         ▼
+src/vayu/ingest.py         Open-Meteo CAMS + ERA5, retry/backoff, incremental
+         │                 └─> data/raw/{air_quality,weather,forecast}/*.parquet
+         ▼
+sql/01_dim_city.sql        registry -> dimension
+sql/02_stg_observations    raw Parquet -> hourly city grain (FULL OUTER JOIN)
+         │
+         ├─ src/vayu/aqi.py    CPCB averaging windows + sub-indices + NAQI
+         ▼
+sql/03_fct_aqi_hourly      hourly fact with index attached
+sql/04_dim_date            calendar spine, IMD seasons
+sql/05_fct_aqi_daily       CPCB 16:00 bulletin (24h rule + O3/CO daily-max rule)
+sql/06..08_mart_*          monthly scorecard · GRAP burden · health exposure
+         │
+         ├─ src/vayu/quality.py   23 checks, ERROR blocks the build
+         ├─ src/vayu/features.py  lags, rolling stats, ventilation index, calendar
+         ├─ src/vayu/models.py    walk-forward backtest, regression + alert heads
+         ├─ src/vayu/forecast.py  live CAMS scoring + T+1 model + GRAP mapping
+         ▼
+src/vayu/report.py         self-contained HTML dashboard
+```
+
+### Why the index is computed in Python, not SQL
+
+The breakpoint tables are regulatory logic. Piecewise interpolation across six
+bands and six pollutants is far more legible — and far more *testable* — as a
+function than as a nested `CASE`. `tests/test_aqi.py` pins every band edge
+against the published CPCB table; a nested SQL expression could not be tested
+that way.
+
+### Why walk-forward, never a random split
+
+The target is strongly autocorrelated and the features include 30-day rolling
+means. A shuffled split would leak neighbouring days into training and report a
+score the model could never reproduce in service. `tests/test_features.py`
+enforces this structurally — it asserts no feature correlates perfectly with the
+target and that forecast-only columns never appear in the observed-only set.
+
+---
+
+## CLI
+
+```bash
+vayu ingest              # download history + live forecast (incremental)
+vayu ingest --refresh    # force re-fetch of cached city-years
+vayu build               # rebuild the DuckDB warehouse
+vayu test                # data quality suite (exit 1 on ERROR-severity failure)
+vayu model --folds 8     # walk-forward backtest, writes reports/*.csv
+vayu forecast --days 5   # score the live CAMS forecast + T+1 model
+vayu report              # build reports/dashboard.html
+vayu run                 # everything, in order
+```
+
+Query the warehouse directly:
+
+```bash
+duckdb data/warehouse/vayu.duckdb -c \
+  "SELECT city_name, annual_pm25, days_severe FROM mart_health_burden WHERE year=2025 ORDER BY 2 DESC"
+```
+
+## Tests
+
+```bash
+pytest        # 66 tests: CPCB index correctness, averaging windows, leakage guards
+```
+
+## Stack
+
+Python 3.11+ · DuckDB · pandas · scikit-learn (HistGradientBoosting) · Plotly ·
+PyArrow · pytest
+
+## Data sources
+
+- **[Open-Meteo Air Quality API](https://open-meteo.com/en/docs/air-quality-api)** — CAMS global atmospheric composition
+- **[Open-Meteo Historical Weather API](https://open-meteo.com/en/docs/historical-weather-api)** — ERA5 reanalysis
+- **CPCB**, *National Air Quality Index*, CUPS/82/2014 — breakpoints and bulletin rules
+- **WHO**, *Global Air Quality Guidelines*, 2021 — exposure thresholds
+- **CAQM** — Graded Response Action Plan stage schedule for Delhi-NCR
+
+Both APIs are free and keyless for non-commercial use.

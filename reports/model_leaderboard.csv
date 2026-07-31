@@ -1,0 +1,5 @@
+model,folds,mae,rmse,r2,skill_vs_persistence,category_accuracy,category_within_1,severe_recall,severe_precision,poor_recall
+gbm_plus_wx_forecast,8,35.87,87.075,0.682,0.067,0.736,0.988,0.337,0.481,0.836
+gbm_observed,8,37.235,89.132,0.661,0.02,0.722,0.988,0.329,0.486,0.809
+persistence,8,37.705,87.568,0.657,0.0,0.73,0.978,0.601,0.601,0.774
+climatology,8,60.119,130.925,0.198,-0.644,0.586,0.932,0.111,0.641,0.529

@@ -1,0 +1,11 @@
+# Pinned to the versions this project was validated against.
+# For an editable install with the CLI entry point, prefer: pip install -e ".[dev]"
+pandas>=2.1
+numpy>=1.26
+scikit-learn>=1.4
+duckdb>=1.0
+pyarrow>=15
+requests>=2.31
+plotly>=5.20
+PyYAML>=6.0
+pytest>=8.0
