@@ -1,61 +1,61 @@
 city_id,obs_date,cams_aqi,dominant_pollutant,aqi_category,model_aqi,p_poor,p_severe,horizon_days,city_name,state,grap_region,grap_stage,grap_actions,health_advisory,model_minus_cams
-AMD,2026-07-31,89.0,ozone,Satisfactory,,,,0,Ahmedabad,Gujarat,False,,,Minor breathing discomfort to sensitive people.,
-AMD,2026-08-01,63.0,ozone,Satisfactory,94.0,0.002,0.009,1,Ahmedabad,Gujarat,False,,,Minor breathing discomfort to sensitive people.,31.0
-AMD,2026-08-02,72.0,ozone,Satisfactory,,,,2,Ahmedabad,Gujarat,False,,,Minor breathing discomfort to sensitive people.,
-AMD,2026-08-03,74.0,ozone,Satisfactory,,,,3,Ahmedabad,Gujarat,False,,,Minor breathing discomfort to sensitive people.,
-AMD,2026-08-04,78.0,ozone,Satisfactory,,,,4,Ahmedabad,Gujarat,False,,,Minor breathing discomfort to sensitive people.,
-BLR,2026-07-31,59.0,ozone,Satisfactory,,,,0,Bengaluru,Karnataka,False,,,Minor breathing discomfort to sensitive people.,
-BLR,2026-08-01,63.0,ozone,Satisfactory,71.0,0.002,0.009,1,Bengaluru,Karnataka,False,,,Minor breathing discomfort to sensitive people.,8.0
-BLR,2026-08-02,60.0,ozone,Satisfactory,,,,2,Bengaluru,Karnataka,False,,,Minor breathing discomfort to sensitive people.,
-BLR,2026-08-03,66.0,ozone,Satisfactory,,,,3,Bengaluru,Karnataka,False,,,Minor breathing discomfort to sensitive people.,
-BLR,2026-08-04,70.0,ozone,Satisfactory,,,,4,Bengaluru,Karnataka,False,,,Minor breathing discomfort to sensitive people.,
-CHE,2026-07-31,106.0,ozone,Moderate,,,,0,Chennai,Tamil Nadu,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
-CHE,2026-08-01,99.0,ozone,Satisfactory,110.0,0.01,0.009,1,Chennai,Tamil Nadu,False,,,Minor breathing discomfort to sensitive people.,11.0
-CHE,2026-08-02,108.0,ozone,Moderate,,,,2,Chennai,Tamil Nadu,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
-CHE,2026-08-03,115.0,ozone,Moderate,,,,3,Chennai,Tamil Nadu,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
-CHE,2026-08-04,96.0,ozone,Satisfactory,,,,4,Chennai,Tamil Nadu,False,,,Minor breathing discomfort to sensitive people.,
-DEL,2026-07-31,179.0,ozone,Moderate,,,,0,Delhi,Delhi,True,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
-DEL,2026-08-01,159.0,ozone,Moderate,207.0,0.584,0.084,1,Delhi,Delhi,True,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",48.0
-DEL,2026-08-02,159.0,ozone,Moderate,,,,2,Delhi,Delhi,True,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
-DEL,2026-08-03,112.0,ozone,Moderate,,,,3,Delhi,Delhi,True,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
-DEL,2026-08-04,131.0,ozone,Moderate,,,,4,Delhi,Delhi,True,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
-GGN,2026-07-31,168.0,ozone,Moderate,,,,0,Gurugram,Haryana,True,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
-GGN,2026-08-01,158.0,ozone,Moderate,192.0,0.264,0.057,1,Gurugram,Haryana,True,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",34.0
-GGN,2026-08-02,150.0,ozone,Moderate,,,,2,Gurugram,Haryana,True,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
-GGN,2026-08-03,104.0,ozone,Moderate,,,,3,Gurugram,Haryana,True,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
-GGN,2026-08-04,124.0,ozone,Moderate,,,,4,Gurugram,Haryana,True,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
-HYD,2026-07-31,73.0,ozone,Satisfactory,,,,0,Hyderabad,Telangana,False,,,Minor breathing discomfort to sensitive people.,
-HYD,2026-08-01,78.0,ozone,Satisfactory,78.0,0.002,0.009,1,Hyderabad,Telangana,False,,,Minor breathing discomfort to sensitive people.,0.0
-HYD,2026-08-02,73.0,ozone,Satisfactory,,,,2,Hyderabad,Telangana,False,,,Minor breathing discomfort to sensitive people.,
-HYD,2026-08-03,77.0,ozone,Satisfactory,,,,3,Hyderabad,Telangana,False,,,Minor breathing discomfort to sensitive people.,
-HYD,2026-08-04,81.0,ozone,Satisfactory,,,,4,Hyderabad,Telangana,False,,,Minor breathing discomfort to sensitive people.,
-JAI,2026-07-31,155.0,ozone,Moderate,,,,0,Jaipur,Rajasthan,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
-JAI,2026-08-01,131.0,ozone,Moderate,163.0,0.065,0.009,1,Jaipur,Rajasthan,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",32.0
-JAI,2026-08-02,111.0,ozone,Moderate,,,,2,Jaipur,Rajasthan,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
-JAI,2026-08-03,108.0,ozone,Moderate,,,,3,Jaipur,Rajasthan,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
-JAI,2026-08-04,80.0,ozone,Satisfactory,,,,4,Jaipur,Rajasthan,False,,,Minor breathing discomfort to sensitive people.,
-KOL,2026-07-31,76.0,ozone,Satisfactory,,,,0,Kolkata,West Bengal,False,,,Minor breathing discomfort to sensitive people.,
-KOL,2026-08-01,77.0,ozone,Satisfactory,90.0,0.003,0.009,1,Kolkata,West Bengal,False,,,Minor breathing discomfort to sensitive people.,13.0
-KOL,2026-08-02,85.0,ozone,Satisfactory,,,,2,Kolkata,West Bengal,False,,,Minor breathing discomfort to sensitive people.,
-KOL,2026-08-03,122.0,ozone,Moderate,,,,3,Kolkata,West Bengal,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
-KOL,2026-08-04,124.0,ozone,Moderate,,,,4,Kolkata,West Bengal,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
-LKO,2026-07-31,132.0,ozone,Moderate,,,,0,Lucknow,Uttar Pradesh,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
-LKO,2026-08-01,140.0,ozone,Moderate,143.0,0.03,0.009,1,Lucknow,Uttar Pradesh,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",3.0
-LKO,2026-08-02,124.0,ozone,Moderate,,,,2,Lucknow,Uttar Pradesh,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
-LKO,2026-08-03,126.0,ozone,Moderate,,,,3,Lucknow,Uttar Pradesh,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
-LKO,2026-08-04,125.0,ozone,Moderate,,,,4,Lucknow,Uttar Pradesh,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
-MUM,2026-07-31,50.0,ozone,Good,,,,0,Mumbai,Maharashtra,False,,,Minimal impact.,
-MUM,2026-08-01,60.0,ozone,Satisfactory,76.0,0.002,0.009,1,Mumbai,Maharashtra,False,,,Minor breathing discomfort to sensitive people.,16.0
-MUM,2026-08-02,60.0,ozone,Satisfactory,,,,2,Mumbai,Maharashtra,False,,,Minor breathing discomfort to sensitive people.,
-MUM,2026-08-03,69.0,ozone,Satisfactory,,,,3,Mumbai,Maharashtra,False,,,Minor breathing discomfort to sensitive people.,
-MUM,2026-08-04,69.0,ozone,Satisfactory,,,,4,Mumbai,Maharashtra,False,,,Minor breathing discomfort to sensitive people.,
-PAT,2026-07-31,132.0,ozone,Moderate,,,,0,Patna,Bihar,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
-PAT,2026-08-01,157.0,ozone,Moderate,149.0,0.031,0.009,1,Patna,Bihar,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",-8.0
-PAT,2026-08-02,156.0,ozone,Moderate,,,,2,Patna,Bihar,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
-PAT,2026-08-03,181.0,ozone,Moderate,,,,3,Patna,Bihar,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
-PAT,2026-08-04,172.0,ozone,Moderate,,,,4,Patna,Bihar,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
-PUN,2026-07-31,43.0,ozone,Good,,,,0,Pune,Maharashtra,False,,,Minimal impact.,
-PUN,2026-08-01,58.0,ozone,Satisfactory,67.0,0.002,0.009,1,Pune,Maharashtra,False,,,Minor breathing discomfort to sensitive people.,9.0
-PUN,2026-08-02,50.0,ozone,Good,,,,2,Pune,Maharashtra,False,,,Minimal impact.,
-PUN,2026-08-03,57.0,ozone,Satisfactory,,,,3,Pune,Maharashtra,False,,,Minor breathing discomfort to sensitive people.,
-PUN,2026-08-04,59.0,ozone,Satisfactory,,,,4,Pune,Maharashtra,False,,,Minor breathing discomfort to sensitive people.,
+AMD,2026-11-02,153.0,ozone,Moderate,,,,0,Ahmedabad,Gujarat,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
+AMD,2026-11-03,164.0,ozone,Moderate,158.0,0.065,0.012,1,Ahmedabad,Gujarat,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",-6.0
+AMD,2026-11-04,167.0,ozone,Moderate,,,,2,Ahmedabad,Gujarat,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
+AMD,2026-11-05,159.0,ozone,Moderate,,,,3,Ahmedabad,Gujarat,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
+AMD,2026-11-06,155.0,ozone,Moderate,,,,4,Ahmedabad,Gujarat,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
+BLR,2026-11-02,83.0,ozone,Satisfactory,,,,0,Bengaluru,Karnataka,False,,,Minor breathing discomfort to sensitive people.,
+BLR,2026-11-03,105.0,ozone,Moderate,96.0,0.011,0.012,1,Bengaluru,Karnataka,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",-9.0
+BLR,2026-11-04,112.0,ozone,Moderate,,,,2,Bengaluru,Karnataka,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
+BLR,2026-11-05,131.0,ozone,Moderate,,,,3,Bengaluru,Karnataka,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
+BLR,2026-11-06,76.0,carbon_monoxide,Satisfactory,,,,4,Bengaluru,Karnataka,False,,,Minor breathing discomfort to sensitive people.,
+CHE,2026-11-02,71.0,ozone,Satisfactory,,,,0,Chennai,Tamil Nadu,False,,,Minor breathing discomfort to sensitive people.,
+CHE,2026-11-03,136.0,ozone,Moderate,87.0,0.014,0.013,1,Chennai,Tamil Nadu,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",-49.0
+CHE,2026-11-04,90.0,ozone,Satisfactory,,,,2,Chennai,Tamil Nadu,False,,,Minor breathing discomfort to sensitive people.,
+CHE,2026-11-05,51.0,ozone,Satisfactory,,,,3,Chennai,Tamil Nadu,False,,,Minor breathing discomfort to sensitive people.,
+CHE,2026-11-06,73.0,ozone,Satisfactory,,,,4,Chennai,Tamil Nadu,False,,,Minor breathing discomfort to sensitive people.,
+DEL,2026-11-02,254.0,pm2_5,Poor,,,,0,Delhi,Delhi,True,Stage I,Dust control at construction sites; mechanised road sweeping; enforce PUC checks.,Breathing discomfort to most people on prolonged exposure.,
+DEL,2026-11-03,229.0,pm2_5,Poor,236.0,0.915,0.013,1,Delhi,Delhi,True,Stage I,Dust control at construction sites; mechanised road sweeping; enforce PUC checks.,Breathing discomfort to most people on prolonged exposure.,7.0
+DEL,2026-11-04,198.0,pm2_5,Moderate,,,,2,Delhi,Delhi,True,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
+DEL,2026-11-05,186.0,ozone,Moderate,,,,3,Delhi,Delhi,True,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
+DEL,2026-11-06,191.0,ozone,Moderate,,,,4,Delhi,Delhi,True,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
+GGN,2026-11-02,272.0,pm2_5,Poor,,,,0,Gurugram,Haryana,True,Stage I,Dust control at construction sites; mechanised road sweeping; enforce PUC checks.,Breathing discomfort to most people on prolonged exposure.,
+GGN,2026-11-03,277.0,pm2_5,Poor,281.0,0.976,0.014,1,Gurugram,Haryana,True,Stage I,Dust control at construction sites; mechanised road sweeping; enforce PUC checks.,Breathing discomfort to most people on prolonged exposure.,4.0
+GGN,2026-11-04,273.0,pm10,Poor,,,,2,Gurugram,Haryana,True,Stage I,Dust control at construction sites; mechanised road sweeping; enforce PUC checks.,Breathing discomfort to most people on prolonged exposure.,
+GGN,2026-11-05,209.0,pm2_5,Poor,,,,3,Gurugram,Haryana,True,Stage I,Dust control at construction sites; mechanised road sweeping; enforce PUC checks.,Breathing discomfort to most people on prolonged exposure.,
+GGN,2026-11-06,253.0,pm10,Poor,,,,4,Gurugram,Haryana,True,Stage I,Dust control at construction sites; mechanised road sweeping; enforce PUC checks.,Breathing discomfort to most people on prolonged exposure.,
+HYD,2026-11-02,105.0,ozone,Moderate,,,,0,Hyderabad,Telangana,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
+HYD,2026-11-03,69.0,ozone,Satisfactory,120.0,0.011,0.012,1,Hyderabad,Telangana,False,,,Minor breathing discomfort to sensitive people.,51.0
+HYD,2026-11-04,73.0,ozone,Satisfactory,,,,2,Hyderabad,Telangana,False,,,Minor breathing discomfort to sensitive people.,
+HYD,2026-11-05,64.0,ozone,Satisfactory,,,,3,Hyderabad,Telangana,False,,,Minor breathing discomfort to sensitive people.,
+HYD,2026-11-06,105.0,ozone,Moderate,,,,4,Hyderabad,Telangana,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
+JAI,2026-11-02,151.0,ozone,Moderate,,,,0,Jaipur,Rajasthan,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
+JAI,2026-11-03,148.0,ozone,Moderate,148.0,0.036,0.012,1,Jaipur,Rajasthan,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",0.0
+JAI,2026-11-04,172.0,ozone,Moderate,,,,2,Jaipur,Rajasthan,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
+JAI,2026-11-05,166.0,ozone,Moderate,,,,3,Jaipur,Rajasthan,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
+JAI,2026-11-06,155.0,ozone,Moderate,,,,4,Jaipur,Rajasthan,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
+KOL,2026-11-02,253.0,ozone,Poor,,,,0,Kolkata,West Bengal,False,,,Breathing discomfort to most people on prolonged exposure.,
+KOL,2026-11-03,302.0,ozone,Very Poor,230.0,0.856,0.012,1,Kolkata,West Bengal,False,,,Respiratory illness on prolonged exposure; pronounced effects for those with existing conditions.,-72.0
+KOL,2026-11-04,259.0,ozone,Poor,,,,2,Kolkata,West Bengal,False,,,Breathing discomfort to most people on prolonged exposure.,
+KOL,2026-11-05,289.0,ozone,Poor,,,,3,Kolkata,West Bengal,False,,,Breathing discomfort to most people on prolonged exposure.,
+KOL,2026-11-06,290.0,ozone,Poor,,,,4,Kolkata,West Bengal,False,,,Breathing discomfort to most people on prolonged exposure.,
+LKO,2026-11-02,163.0,ozone,Moderate,,,,0,Lucknow,Uttar Pradesh,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
+LKO,2026-11-03,208.0,ozone,Poor,169.0,0.134,0.012,1,Lucknow,Uttar Pradesh,False,,,Breathing discomfort to most people on prolonged exposure.,-39.0
+LKO,2026-11-04,185.0,ozone,Moderate,,,,2,Lucknow,Uttar Pradesh,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
+LKO,2026-11-05,199.0,ozone,Moderate,,,,3,Lucknow,Uttar Pradesh,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
+LKO,2026-11-06,205.0,pm2_5,Poor,,,,4,Lucknow,Uttar Pradesh,False,,,Breathing discomfort to most people on prolonged exposure.,
+MUM,2026-11-02,304.0,ozone,Very Poor,,,,0,Mumbai,Maharashtra,False,,,Respiratory illness on prolonged exposure; pronounced effects for those with existing conditions.,
+MUM,2026-11-03,326.0,ozone,Very Poor,279.0,0.973,0.013,1,Mumbai,Maharashtra,False,,,Respiratory illness on prolonged exposure; pronounced effects for those with existing conditions.,-47.0
+MUM,2026-11-04,335.0,ozone,Very Poor,,,,2,Mumbai,Maharashtra,False,,,Respiratory illness on prolonged exposure; pronounced effects for those with existing conditions.,
+MUM,2026-11-05,318.0,ozone,Very Poor,,,,3,Mumbai,Maharashtra,False,,,Respiratory illness on prolonged exposure; pronounced effects for those with existing conditions.,
+MUM,2026-11-06,311.0,ozone,Very Poor,,,,4,Mumbai,Maharashtra,False,,,Respiratory illness on prolonged exposure; pronounced effects for those with existing conditions.,
+PAT,2026-11-02,150.0,ozone,Moderate,,,,0,Patna,Bihar,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
+PAT,2026-11-03,157.0,ozone,Moderate,159.0,0.118,0.012,1,Patna,Bihar,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",2.0
+PAT,2026-11-04,210.0,ozone,Poor,,,,2,Patna,Bihar,False,,,Breathing discomfort to most people on prolonged exposure.,
+PAT,2026-11-05,197.0,ozone,Moderate,,,,3,Patna,Bihar,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
+PAT,2026-11-06,206.0,ozone,Poor,,,,4,Patna,Bihar,False,,,Breathing discomfort to most people on prolonged exposure.,
+PUN,2026-11-02,155.0,ozone,Moderate,,,,0,Pune,Maharashtra,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
+PUN,2026-11-03,134.0,ozone,Moderate,159.0,0.051,0.012,1,Pune,Maharashtra,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",25.0
+PUN,2026-11-04,121.0,ozone,Moderate,,,,2,Pune,Maharashtra,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
+PUN,2026-11-05,106.0,ozone,Moderate,,,,3,Pune,Maharashtra,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",
+PUN,2026-11-06,104.0,ozone,Moderate,,,,4,Pune,Maharashtra,False,,,"Breathing discomfort to people with lung or heart disease, children and older adults.",

@@ -31,8 +31,8 @@ open reports/dashboard.html
 | **Forecasting** | Walk-forward backtested next-day AQI regression **plus a separate exceedance-alert classifier**, then live scoring against the current CAMS/ECMWF forecast. |
 | **Delivery** | Interactive **Tableau workbook** (4 dashboards), a self-contained HTML dashboard (no CDN, works offline) and a `vayu` CLI. |
 
-**Scale:** 376,704 hourly observations · 15,696 city-days · 12 cities · 10 states ·
-Jan 2023 – present.
+**Scale:** 403,776 hourly observations · 16,824 city-days · 12 cities in 11 states and union territories ·
+Jan 2023 – Nov 2026 (latest run).
 
 ---
 
@@ -61,37 +61,40 @@ python3 tableau/build_vayu_workbook.py tableau
 
 ## Three findings worth reading
 
-### 1. The point forecast is barely worth running — the alert head is
+### 1. The point forecast misses severe days, and the alert head only partly fixes it
 
-Walk-forward backtest, expanding window, 8 folds, strictly time-ordered:
+Walk-forward backtest, expanding window, 8 folds, strictly time-ordered
+(latest run, data to 2 Nov 2026):
 
 | Model | MAE | RMSE | R² | Skill vs persistence | Category acc. | Severe recall |
 |---|---|---|---|---|---|---|
-| GBM + weather forecast | **35.9** | 87.1 | 0.68 | **+6.7%** | 73.6% | 0.34 |
-| GBM, observed only | 37.2 | 89.1 | 0.66 | +2.0% | 72.2% | 0.33 |
-| Persistence | 37.7 | 87.6 | 0.66 | — | 73.0% | **0.60** |
-| Climatology | 60.1 | 130.9 | 0.20 | −64% | 58.6% | 0.11 |
+| GBM + weather forecast | **35.0** | 79.8 | 0.68 | **+8.4%** | 73.4% | 0.30 |
+| GBM, observed only | 36.7 | 83.0 | 0.65 | +2.7% | 72.7% | 0.27 |
+| Persistence | 36.9 | 80.2 | 0.63 | — | 73.3% | **0.56** |
+| Climatology | 58.5 | 117.6 | 0.19 | −61% | 59.3% | 0.06 |
 
-Gradient boosting beats "tomorrow looks like today" by only 6.7% on mean error —
-and because it is fit to minimise mean error, it **shrinks toward the middle of
-the distribution and is markedly worse than persistence on the rare severe days**
-(recall 0.34 vs 0.60). Those are precisely the days a forecast exists to catch.
+Gradient boosting beats "tomorrow looks like today" by 8.4% on mean error, but
+because it is fit to minimise mean error it **shrinks toward the middle of the
+distribution and is clearly worse than persistence on the rare severe days**
+(recall 0.30 vs 0.56). Those are the days a forecast most needs to catch, and
+the MAE table alone would hide that.
 
-Reporting only the MAE table would have hidden that entirely.
+The second head is a dedicated classifier on the exceedance event, with its
+decision threshold tuned on a temporal hold-out carved from the end of each
+training window (never on the test fold) to target 85% recall:
 
-The fix is a second head: a dedicated classifier on the exceedance event, with
-its decision threshold tuned on a temporal hold-out carved from the end of each
-training window (never on the test fold) to hit a target recall of 85%.
+| Event | Folds scored | Base rate | Alert recall | Precision | ROC-AUC | Persistence recall |
+|---|---|---|---|---|---|---|
+| AQI ≥ 201 (Poor) | 8 | 28% | **0.80** | 0.76 | 0.95 | 0.74 |
+| AQI ≥ 401 (Severe) | 3 | 4% | 0.56 | 0.47 | 0.94 | **0.61** |
 
-| Event | Base rate | Alert recall | Precision | ROC-AUC | Persistence recall |
-|---|---|---|---|---|---|
-| AQI ≥ 201 (Poor) | 25% | **0.83** | 0.77 | 0.95 | 0.77 |
-| AQI ≥ 401 (Severe) | 2% | **0.94** | 0.41 | 0.98 | 0.73 |
-
-Severe-day recall goes from 0.34 (regression) to **0.94**, against 0.73 for
-persistence — at a 13% alert rate. Precision of 0.41 is the deliberate trade:
-a missed Stage III/IV warning leaves schools and construction sites with no
-notice, a false alarm costs a day of avoidable caution.
+For **Poor** days the alert head works: it catches 80% of them against 74% for
+persistence, at 76% precision. For **Severe** days it does not yet beat
+persistence. Only 3 of the 8 folds had enough severe days in training and test
+to fit and score it, and recall swung widely between them (0.23, 0.99, 0.46).
+Severe-day alerting is the main open problem in this project. An earlier run
+on less data reported a higher severe recall; it did not reproduce once the
+data was extended, so it is no longer quoted here.
 
 ### 2. A third of Delhi's summer index is wind-blown dust, not combustion
 
@@ -101,9 +104,9 @@ from combustion-driven pollution:
 | Season | Full NAQI | NAQI excl. PM10 | Dust-dominated days |
 |---|---|---|---|
 | Summer | 290 | **220** | 173 |
-| Monsoon | 240 | 211 | 91 |
+| Monsoon | 239 | 212 | 95 |
 | Winter | 229 | 229 | 0 |
-| Post-monsoon | 226 | 226 | 1 |
+| Post-monsoon | 224 | 222 | 5 |
 
 Winter pollution is *entirely* combustion-driven — withholding PM10 changes
 nothing. Pre-monsoon pollution is ~70 index points of Thar desert dust. That
@@ -113,7 +116,7 @@ on wind-blown dust, so the two seasons need different instruments.
 ### 3. Every city in the study exceeds WHO guidance, but they fail differently
 
 Mean PM2.5 (µg/m³) against the WHO 2021 annual guideline of 5 and India's own
-NAAQS limit of 40: Gurugram 86, Delhi 74, Patna 60, Lucknow 57, Kolkata 57 —
+NAAQS limit of 40: Gurugram 85, Delhi 73, Patna 59, Kolkata 56, Lucknow 56 —
 all breaching the national standard — down to Bengaluru 21 and Chennai 22, which
 clear NAAQS but still sit at 4× WHO guidance. The five worst are all in the
 Indo-Gangetic plain, whose topography and winter meteorology trap emissions
@@ -141,7 +144,7 @@ function and local baseline disease rates this project does not have.
 **The `gbm_plus_wx_forecast` backtest uses ERA5 reanalysis for tomorrow's
 weather**, i.e. a *perfect* weather forecast. It is an upper bound on what the
 weather input can contribute — which is why `gbm_observed` is reported beside it
-as the leakage-free floor. The gap between the two (+4.7 points of skill) is the
+as the leakage-free floor. The gap between the two (+5.7 points of skill) is the
 value a real NWP forecast could add at best.
 
 ---
