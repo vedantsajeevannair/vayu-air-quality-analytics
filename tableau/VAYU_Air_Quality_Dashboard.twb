@@ -1,0 +1,2145 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version='18.1' source-build='2026.2.0 (20262.26.0603.1643)' source-platform='mac' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource caption="VAYU Daily Air Quality" inline='true' name='federated.vayu' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='vayu_daily' name='textscan.vayu'>
+            <connection class='textscan' directory="./Data" filename='vayu_daily.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.vayu' name='vayu_daily.csv' table='[vayu_daily#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='integer' name='day_id' ordinal='0' />
+            <column datatype='string' name='city_id' ordinal='1' />
+            <column datatype='string' name='city' ordinal='2' />
+            <column datatype='string' name='state' ordinal='3' />
+            <column datatype='real' name='latitude' ordinal='4' />
+            <column datatype='real' name='longitude' ordinal='5' />
+            <column datatype='real' name='population_m' ordinal='6' />
+            <column datatype='integer' name='grap_region' ordinal='7' />
+            <column datatype='string' name='size_band' ordinal='8' />
+            <column datatype='date' name='date' ordinal='9' />
+            <column datatype='integer' name='year' ordinal='10' />
+            <column datatype='integer' name='month' ordinal='11' />
+            <column datatype='string' name='month_name' ordinal='12' />
+            <column datatype='string' name='season' ordinal='13' />
+            <column datatype='string' name='day_of_week' ordinal='14' />
+            <column datatype='real' name='aqi' ordinal='15' />
+            <column datatype='real' name='aqi_ex_pm10' ordinal='16' />
+            <column datatype='string' name='dominant_pollutant' ordinal='17' />
+            <column datatype='string' name='aqi_category' ordinal='18' />
+            <column datatype='real' name='pm25_avg' ordinal='19' />
+            <column datatype='real' name='pm10_avg' ordinal='20' />
+            <column datatype='real' name='no2_avg' ordinal='21' />
+            <column datatype='real' name='o3_avg' ordinal='22' />
+            <column datatype='integer' name='is_dust_dominated' ordinal='23' />
+            <column datatype='real' name='temp_avg' ordinal='24' />
+            <column datatype='real' name='wind_avg' ordinal='25' />
+            <column datatype='real' name='precip_total' ordinal='26' />
+            <column datatype='real' name='blh_avg' ordinal='27' />
+            <column datatype='real' name='humidity_avg' ordinal='28' />
+            <column datatype='integer' name='exceeds_who_pm25' ordinal='29' />
+            <column datatype='integer' name='exceeds_naaqs_pm25' ordinal='30' />
+            <column datatype='integer' name='is_poor_or_worse' ordinal='31' />
+            <column datatype='integer' name='is_severe' ordinal='32' />
+          </columns>
+        </relation>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption="Day ID" datatype='integer' name='[day_id]' role='dimension' type='ordinal' />
+      <column caption="City ID" datatype='string' name='[city_id]' role='dimension' type='nominal' />
+      <column caption="City" datatype='string' name='[city]' role='dimension' semantic-role='[City].[Name]' type='nominal' />
+      <column caption="State" datatype='string' name='[state]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+      <column aggregation='Avg' caption="Latitude" datatype='real' name='[latitude]' role='measure' semantic-role='[Geographical].[Latitude]' type='quantitative' />
+      <column aggregation='Avg' caption="Longitude" datatype='real' name='[longitude]' role='measure' semantic-role='[Geographical].[Longitude]' type='quantitative' />
+      <column aggregation='Sum' caption="Population (M)" datatype='real' name='[population_m]' role='measure' type='quantitative' />
+      <column caption="GRAP Region (0/1)" datatype='integer' name='[grap_region]' role='dimension' type='ordinal' />
+      <column caption="City Size" datatype='string' name='[size_band]' role='dimension' type='nominal' />
+      <column caption="Date" datatype='date' name='[date]' role='dimension' type='ordinal' />
+      <column caption="Year (field)" datatype='integer' name='[year]' role='dimension' type='ordinal' />
+      <column caption="Month No" datatype='integer' name='[month]' role='dimension' type='ordinal' />
+      <column caption="Month" datatype='string' name='[month_name]' role='dimension' type='nominal' />
+      <column caption="Season" datatype='string' name='[season]' role='dimension' type='nominal' />
+      <column caption="Day of Week" datatype='string' name='[day_of_week]' role='dimension' type='nominal' />
+      <column aggregation='Sum' caption="AQI" datatype='real' name='[aqi]' role='measure' type='quantitative' />
+      <column aggregation='Sum' caption="AQI excl. PM10" datatype='real' name='[aqi_ex_pm10]' role='measure' type='quantitative' />
+      <column caption="Dominant Pollutant" datatype='string' name='[dominant_pollutant]' role='dimension' type='nominal' />
+      <column caption="AQI Category" datatype='string' name='[aqi_category]' role='dimension' type='nominal' />
+      <column aggregation='Sum' caption="PM2.5 (µg/m³)" datatype='real' name='[pm25_avg]' role='measure' type='quantitative' />
+      <column aggregation='Sum' caption="PM10 (µg/m³)" datatype='real' name='[pm10_avg]' role='measure' type='quantitative' />
+      <column aggregation='Sum' caption="NO2 (µg/m³)" datatype='real' name='[no2_avg]' role='measure' type='quantitative' />
+      <column aggregation='Sum' caption="Ozone (µg/m³)" datatype='real' name='[o3_avg]' role='measure' type='quantitative' />
+      <column caption="Dust Dominated (0/1)" datatype='integer' name='[is_dust_dominated]' role='dimension' type='ordinal' />
+      <column aggregation='Sum' caption="Temperature (°C)" datatype='real' name='[temp_avg]' role='measure' type='quantitative' />
+      <column aggregation='Sum' caption="Wind Speed" datatype='real' name='[wind_avg]' role='measure' type='quantitative' />
+      <column aggregation='Sum' caption="Precipitation" datatype='real' name='[precip_total]' role='measure' type='quantitative' />
+      <column aggregation='Sum' caption="Boundary Layer Height (m)" datatype='real' name='[blh_avg]' role='measure' type='quantitative' />
+      <column aggregation='Sum' caption="Humidity (%)" datatype='real' name='[humidity_avg]' role='measure' type='quantitative' />
+      <column caption="Above WHO PM2.5 (0/1)" datatype='integer' name='[exceeds_who_pm25]' role='dimension' type='ordinal' />
+      <column caption="Above NAAQS PM2.5 (0/1)" datatype='integer' name='[exceeds_naaqs_pm25]' role='dimension' type='ordinal' />
+      <column caption="Poor or Worse (0/1)" datatype='integer' name='[is_poor_or_worse]' role='dimension' type='ordinal' />
+      <column caption="Severe (0/1)" datatype='integer' name='[is_severe]' role='dimension' type='ordinal' />
+      <column caption="City-Days Observed" datatype='integer' default-format='n#,##0' name='[Calc_Days]' role='measure' type='quantitative'><calculation class='tableau' formula="COUNT([day_id])" /></column>
+      <column caption="Avg AQI" datatype='real' default-format='n#,##0' name='[Calc_AvgAQI]' role='measure' type='quantitative'><calculation class='tableau' formula="AVG([aqi])" /></column>
+      <column caption="Poor or Worse Days" datatype='integer' default-format='n#,##0' name='[Calc_PoorDays]' role='measure' type='quantitative'><calculation class='tableau' formula="SUM([is_poor_or_worse])" /></column>
+      <column caption="Severe Days" datatype='integer' default-format='n#,##0' name='[Calc_SevereDays]' role='measure' type='quantitative'><calculation class='tableau' formula="SUM([is_severe])" /></column>
+      <column caption="% Days Poor or Worse" datatype='real' default-format='p0.0%' name='[Calc_PctPoor]' role='measure' type='quantitative'><calculation class='tableau' formula="SUM([is_poor_or_worse]) / COUNT([day_id])" /></column>
+      <column caption="% Days Above WHO PM2.5" datatype='real' default-format='p0%' name='[Calc_PctWHO]' role='measure' type='quantitative'><calculation class='tableau' formula="SUM([exceeds_who_pm25]) / COUNT([day_id])" /></column>
+      <column caption="% Days Above India NAAQS" datatype='real' default-format='p0.0%' name='[Calc_PctNAAQS]' role='measure' type='quantitative'><calculation class='tableau' formula="SUM([exceeds_naaqs_pm25]) / COUNT([day_id])" /></column>
+      <column caption="Avg PM2.5" datatype='real' default-format='n#,##0.0' name='[Calc_AvgPM25]' role='measure' type='quantitative'><calculation class='tableau' formula="AVG([pm25_avg])" /></column>
+      <column caption="Dust Effect (AQI points)" datatype='real' default-format='n#,##0.0' name='[Calc_DustEffect]' role='measure' type='quantitative'><calculation class='tableau' formula="AVG([aqi]) - AVG([aqi_ex_pm10])" /></column>
+      <column caption="Dust-dominated Days" datatype='integer' default-format='n#,##0' name='[Calc_DustDays]' role='measure' type='quantitative'><calculation class='tableau' formula="SUM([is_dust_dominated])" /></column>
+      <column caption="Ventilation Band" datatype='string' name='[Calc_Vent]' role='dimension' type='nominal'><calculation class='tableau' formula="IF [blh_avg] * [wind_avg] &lt; 2500 THEN '1 Stagnant' ELSEIF [blh_avg] * [wind_avg] &lt; 5000 THEN '2 Low' ELSEIF [blh_avg] * [wind_avg] &lt; 8000 THEN '3 Moderate' ELSE '4 Well-ventilated' END" /></column>
+      <column caption="Region" datatype='string' name='[Calc_NCR]' role='dimension' type='nominal'><calculation class='tableau' formula="IF [grap_region] = 1 THEN 'Delhi-NCR (GRAP)' ELSE 'Other cities' END" /></column>
+      <layout dim-ordering='alphabetic' dim-percentage='0.5' measure-percentage='0.4' measure-ordering='alphabetic' show-structure='true' />
+    </datasource>
+  </datasources>
+  <mapsources>
+    <mapsource name='Tableau' />
+  </mapsources>
+  <actions>
+    <action caption="Filter from AQI by City" name='[Action1_7FD6631BB4E14FFA821BEF3EE910F2EA]'>
+      <activation auto-clear='true' type='on-select' />
+      <source dashboard="1 Overview" type='sheet' worksheet="AQI by City" />
+      <command command='tsc:tsl-filter'>
+        <param name='special-fields' value='all' />
+        <param name='target' value="1 Overview" />
+      </command>
+    </action>
+    <action caption="Filter from Category Mix" name='[Action2_6B0D7CBAD80C459D8B091EAAE750F452]'>
+      <activation auto-clear='true' type='on-select' />
+      <source dashboard="1 Overview" type='sheet' worksheet="Category Mix" />
+      <command command='tsc:tsl-filter'>
+        <param name='special-fields' value='all' />
+        <param name='target' value="1 Overview" />
+      </command>
+    </action>
+    <action caption="Filter from Season x City Heatmap" name='[Action3_9BB2AB8EFBF444E691B4C9119F10D6B3]'>
+      <activation auto-clear='true' type='on-select' />
+      <source dashboard="2 Seasons &amp; Dust" type='sheet' worksheet="Season x City Heatmap" />
+      <command command='tsc:tsl-filter'>
+        <param name='special-fields' value='all' />
+        <param name='target' value="2 Seasons &amp; Dust" />
+      </command>
+    </action>
+    <action caption="Filter from Dominant Pollutant" name='[Action4_D373F7C665FC4D22A8D7C39ECBB498C3]'>
+      <activation auto-clear='true' type='on-select' />
+      <source dashboard="3 Pollutants &amp; Weather" type='sheet' worksheet="Dominant Pollutant" />
+      <command command='tsc:tsl-filter'>
+        <param name='special-fields' value='all' />
+        <param name='target' value="3 Pollutants &amp; Weather" />
+      </command>
+    </action>
+    <action caption="Filter from WHO Exceedance" name='[Action5_3E2A61DEC31F4100B2442FB6FD28D36B]'>
+      <activation auto-clear='true' type='on-select' />
+      <source dashboard="4 Geography &amp; Health" type='sheet' worksheet="WHO Exceedance" />
+      <command command='tsc:tsl-filter'>
+        <param name='special-fields' value='all' />
+        <param name='target' value="4 Geography &amp; Health" />
+      </command>
+    </action>
+  </actions>
+  <worksheets>
+    <worksheet name="KPI Days">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="VAYU Daily Air Quality" name='federated.vayu' />
+          </datasources>
+
+          <datasource-dependencies datasource='federated.vayu'>
+            <column caption="City-Days Observed" datatype='integer' default-format='n#,##0' name='[Calc_Days]' role='measure' type='quantitative'><calculation class='tableau' formula="COUNT([day_id])" /></column>
+            <column caption="City" datatype='string' name='[city]' role='dimension' type='nominal' />
+            <column caption="Date" datatype='date' name='[date]' role='dimension' type='ordinal' />
+            <column caption="Season" datatype='string' name='[season]' role='dimension' type='nominal' />
+            <column caption="AQI Category" datatype='string' name='[aqi_category]' role='dimension' type='nominal' />
+            <column-instance column='[Calc_Days]' derivation='User' name='[usr:Calc_Days:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[city]' derivation='None' name='[none:city:nk]' pivot='key' type='nominal' />
+            <column-instance column='[date]' derivation='Year' name='[yr:date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[season]' derivation='None' name='[none:season:nk]' pivot='key' type='nominal' />
+            <column-instance column='[aqi_category]' derivation='None' name='[none:aqi_category:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.vayu].[none:city:nk]' filter-group='2'>
+            <groupfilter function='level-members' level='[none:city:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[yr:date:ok]' filter-group='3'>
+            <groupfilter function='level-members' level='[yr:date:ok]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:season:nk]' filter-group='4'>
+            <groupfilter function='level-members' level='[none:season:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:aqi_category:nk]' filter-group='5'>
+            <groupfilter function='level-members' level='[none:aqi_category:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+
+          <slices>
+            <column>[federated.vayu].[none:city:nk]</column>
+            <column>[federated.vayu].[yr:date:ok]</column>
+            <column>[federated.vayu].[none:season:nk]</column>
+            <column>[federated.vayu].[none:aqi_category:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.vayu].[usr:Calc_Days:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor='#6b7785' fontsize='10'>City-Days Analysed</run>
+                <run>Æ&#10;</run>
+                <run bold='true' fontcolor='#1f2d3d' fontsize='24'>&lt;[federated.vayu].[usr:Calc_Days:qk]&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule><style-rule element='cell'><format attr='text-align' value='center' /><format attr='vertical-align' value='center' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+      <simple-id uuid='{AB327C10-AEB0-4177-82B1-75DC338919F3}' />
+    </worksheet>
+    <worksheet name="KPI Avg AQI">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="VAYU Daily Air Quality" name='federated.vayu' />
+          </datasources>
+
+          <datasource-dependencies datasource='federated.vayu'>
+            <column caption="Avg AQI" datatype='real' default-format='n#,##0' name='[Calc_AvgAQI]' role='measure' type='quantitative'><calculation class='tableau' formula="AVG([aqi])" /></column>
+            <column caption="City" datatype='string' name='[city]' role='dimension' type='nominal' />
+            <column caption="Date" datatype='date' name='[date]' role='dimension' type='ordinal' />
+            <column caption="Season" datatype='string' name='[season]' role='dimension' type='nominal' />
+            <column caption="AQI Category" datatype='string' name='[aqi_category]' role='dimension' type='nominal' />
+            <column-instance column='[Calc_AvgAQI]' derivation='User' name='[usr:Calc_AvgAQI:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[city]' derivation='None' name='[none:city:nk]' pivot='key' type='nominal' />
+            <column-instance column='[date]' derivation='Year' name='[yr:date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[season]' derivation='None' name='[none:season:nk]' pivot='key' type='nominal' />
+            <column-instance column='[aqi_category]' derivation='None' name='[none:aqi_category:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.vayu].[none:city:nk]' filter-group='2'>
+            <groupfilter function='level-members' level='[none:city:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[yr:date:ok]' filter-group='3'>
+            <groupfilter function='level-members' level='[yr:date:ok]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:season:nk]' filter-group='4'>
+            <groupfilter function='level-members' level='[none:season:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:aqi_category:nk]' filter-group='5'>
+            <groupfilter function='level-members' level='[none:aqi_category:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+
+          <slices>
+            <column>[federated.vayu].[none:city:nk]</column>
+            <column>[federated.vayu].[yr:date:ok]</column>
+            <column>[federated.vayu].[none:season:nk]</column>
+            <column>[federated.vayu].[none:aqi_category:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.vayu].[usr:Calc_AvgAQI:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor='#6b7785' fontsize='10'>Average AQI</run>
+                <run>Æ&#10;</run>
+                <run bold='true' fontcolor='#e08214' fontsize='24'>&lt;[federated.vayu].[usr:Calc_AvgAQI:qk]&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule><style-rule element='cell'><format attr='text-align' value='center' /><format attr='vertical-align' value='center' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+      <simple-id uuid='{C01A80EB-0FBE-4030-98E2-386C7E187996}' />
+    </worksheet>
+    <worksheet name="KPI Pct Poor">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="VAYU Daily Air Quality" name='federated.vayu' />
+          </datasources>
+
+          <datasource-dependencies datasource='federated.vayu'>
+            <column caption="% Days Poor or Worse" datatype='real' default-format='p0.0%' name='[Calc_PctPoor]' role='measure' type='quantitative'><calculation class='tableau' formula="SUM([is_poor_or_worse]) / COUNT([day_id])" /></column>
+            <column caption="City" datatype='string' name='[city]' role='dimension' type='nominal' />
+            <column caption="Date" datatype='date' name='[date]' role='dimension' type='ordinal' />
+            <column caption="Season" datatype='string' name='[season]' role='dimension' type='nominal' />
+            <column caption="AQI Category" datatype='string' name='[aqi_category]' role='dimension' type='nominal' />
+            <column-instance column='[Calc_PctPoor]' derivation='User' name='[usr:Calc_PctPoor:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[city]' derivation='None' name='[none:city:nk]' pivot='key' type='nominal' />
+            <column-instance column='[date]' derivation='Year' name='[yr:date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[season]' derivation='None' name='[none:season:nk]' pivot='key' type='nominal' />
+            <column-instance column='[aqi_category]' derivation='None' name='[none:aqi_category:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.vayu].[none:city:nk]' filter-group='2'>
+            <groupfilter function='level-members' level='[none:city:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[yr:date:ok]' filter-group='3'>
+            <groupfilter function='level-members' level='[yr:date:ok]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:season:nk]' filter-group='4'>
+            <groupfilter function='level-members' level='[none:season:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:aqi_category:nk]' filter-group='5'>
+            <groupfilter function='level-members' level='[none:aqi_category:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+
+          <slices>
+            <column>[federated.vayu].[none:city:nk]</column>
+            <column>[federated.vayu].[yr:date:ok]</column>
+            <column>[federated.vayu].[none:season:nk]</column>
+            <column>[federated.vayu].[none:aqi_category:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.vayu].[usr:Calc_PctPoor:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor='#6b7785' fontsize='10'>Days Poor or Worse</run>
+                <run>Æ&#10;</run>
+                <run bold='true' fontcolor='#e08214' fontsize='24'>&lt;[federated.vayu].[usr:Calc_PctPoor:qk]&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule><style-rule element='cell'><format attr='text-align' value='center' /><format attr='vertical-align' value='center' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+      <simple-id uuid='{33E8DF8D-CD13-4268-B36D-720EE086F1AE}' />
+    </worksheet>
+    <worksheet name="KPI Severe">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="VAYU Daily Air Quality" name='federated.vayu' />
+          </datasources>
+
+          <datasource-dependencies datasource='federated.vayu'>
+            <column caption="Severe Days" datatype='integer' default-format='n#,##0' name='[Calc_SevereDays]' role='measure' type='quantitative'><calculation class='tableau' formula="SUM([is_severe])" /></column>
+            <column caption="City" datatype='string' name='[city]' role='dimension' type='nominal' />
+            <column caption="Date" datatype='date' name='[date]' role='dimension' type='ordinal' />
+            <column caption="Season" datatype='string' name='[season]' role='dimension' type='nominal' />
+            <column caption="AQI Category" datatype='string' name='[aqi_category]' role='dimension' type='nominal' />
+            <column-instance column='[Calc_SevereDays]' derivation='User' name='[usr:Calc_SevereDays:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[city]' derivation='None' name='[none:city:nk]' pivot='key' type='nominal' />
+            <column-instance column='[date]' derivation='Year' name='[yr:date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[season]' derivation='None' name='[none:season:nk]' pivot='key' type='nominal' />
+            <column-instance column='[aqi_category]' derivation='None' name='[none:aqi_category:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.vayu].[none:city:nk]' filter-group='2'>
+            <groupfilter function='level-members' level='[none:city:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[yr:date:ok]' filter-group='3'>
+            <groupfilter function='level-members' level='[yr:date:ok]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:season:nk]' filter-group='4'>
+            <groupfilter function='level-members' level='[none:season:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:aqi_category:nk]' filter-group='5'>
+            <groupfilter function='level-members' level='[none:aqi_category:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+
+          <slices>
+            <column>[federated.vayu].[none:city:nk]</column>
+            <column>[federated.vayu].[yr:date:ok]</column>
+            <column>[federated.vayu].[none:season:nk]</column>
+            <column>[federated.vayu].[none:aqi_category:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.vayu].[usr:Calc_SevereDays:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor='#6b7785' fontsize='10'>Severe Days (AQI 401+)</run>
+                <run>Æ&#10;</run>
+                <run bold='true' fontcolor='#8e24aa' fontsize='24'>&lt;[federated.vayu].[usr:Calc_SevereDays:qk]&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule><style-rule element='cell'><format attr='text-align' value='center' /><format attr='vertical-align' value='center' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+      <simple-id uuid='{82D68B4F-168E-418D-A76F-7D8E0DFE556E}' />
+    </worksheet>
+    <worksheet name="KPI Pct WHO">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="VAYU Daily Air Quality" name='federated.vayu' />
+          </datasources>
+
+          <datasource-dependencies datasource='federated.vayu'>
+            <column caption="% Days Above WHO PM2.5" datatype='real' default-format='p0%' name='[Calc_PctWHO]' role='measure' type='quantitative'><calculation class='tableau' formula="SUM([exceeds_who_pm25]) / COUNT([day_id])" /></column>
+            <column caption="City" datatype='string' name='[city]' role='dimension' type='nominal' />
+            <column caption="Date" datatype='date' name='[date]' role='dimension' type='ordinal' />
+            <column caption="Season" datatype='string' name='[season]' role='dimension' type='nominal' />
+            <column caption="AQI Category" datatype='string' name='[aqi_category]' role='dimension' type='nominal' />
+            <column-instance column='[Calc_PctWHO]' derivation='User' name='[usr:Calc_PctWHO:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[city]' derivation='None' name='[none:city:nk]' pivot='key' type='nominal' />
+            <column-instance column='[date]' derivation='Year' name='[yr:date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[season]' derivation='None' name='[none:season:nk]' pivot='key' type='nominal' />
+            <column-instance column='[aqi_category]' derivation='None' name='[none:aqi_category:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.vayu].[none:city:nk]' filter-group='2'>
+            <groupfilter function='level-members' level='[none:city:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[yr:date:ok]' filter-group='3'>
+            <groupfilter function='level-members' level='[yr:date:ok]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:season:nk]' filter-group='4'>
+            <groupfilter function='level-members' level='[none:season:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:aqi_category:nk]' filter-group='5'>
+            <groupfilter function='level-members' level='[none:aqi_category:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+
+          <slices>
+            <column>[federated.vayu].[none:city:nk]</column>
+            <column>[federated.vayu].[yr:date:ok]</column>
+            <column>[federated.vayu].[none:season:nk]</column>
+            <column>[federated.vayu].[none:aqi_category:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.vayu].[usr:Calc_PctWHO:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run fontcolor='#6b7785' fontsize='10'>Days Above WHO PM2.5 Limit</run>
+                <run>Æ&#10;</run>
+                <run bold='true' fontcolor='#b2182b' fontsize='24'>&lt;[federated.vayu].[usr:Calc_PctWHO:qk]&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule><style-rule element='cell'><format attr='text-align' value='center' /><format attr='vertical-align' value='center' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+      <simple-id uuid='{22C1BC3D-30B3-417B-A183-20F309F43F95}' />
+    </worksheet>
+    <worksheet name="AQI by City">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>Average AQI by City (colour = AQI) — click a city to filter</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="VAYU Daily Air Quality" name='federated.vayu' />
+          </datasources>
+
+          <datasource-dependencies datasource='federated.vayu'>
+            <column caption="City" datatype='string' name='[city]' role='dimension' type='nominal' />
+            <column caption="Avg AQI" datatype='real' default-format='n#,##0' name='[Calc_AvgAQI]' role='measure' type='quantitative'><calculation class='tableau' formula="AVG([aqi])" /></column>
+            <column caption="Date" datatype='date' name='[date]' role='dimension' type='ordinal' />
+            <column caption="Season" datatype='string' name='[season]' role='dimension' type='nominal' />
+            <column caption="AQI Category" datatype='string' name='[aqi_category]' role='dimension' type='nominal' />
+            <column-instance column='[city]' derivation='None' name='[none:city:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_AvgAQI]' derivation='User' name='[usr:Calc_AvgAQI:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[date]' derivation='Year' name='[yr:date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[season]' derivation='None' name='[none:season:nk]' pivot='key' type='nominal' />
+            <column-instance column='[aqi_category]' derivation='None' name='[none:aqi_category:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.vayu].[none:city:nk]' filter-group='2'>
+            <groupfilter function='level-members' level='[none:city:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[yr:date:ok]' filter-group='3'>
+            <groupfilter function='level-members' level='[yr:date:ok]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:season:nk]' filter-group='4'>
+            <groupfilter function='level-members' level='[none:season:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:aqi_category:nk]' filter-group='5'>
+            <groupfilter function='level-members' level='[none:aqi_category:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <computed-sort column='[federated.vayu].[none:city:nk]' direction='DESC' using='[federated.vayu].[usr:Calc_AvgAQI:qk]' />
+          <slices>
+            <column>[federated.vayu].[none:city:nk]</column>
+            <column>[federated.vayu].[yr:date:ok]</column>
+            <column>[federated.vayu].[none:season:nk]</column>
+            <column>[federated.vayu].[none:aqi_category:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.vayu].[usr:Calc_AvgAQI:qk]' />
+              <text column='[federated.vayu].[usr:Calc_AvgAQI:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.vayu].[none:city:nk]</rows>
+        <cols>[federated.vayu].[usr:Calc_AvgAQI:qk]</cols>
+      </table>
+      <simple-id uuid='{F82D11C2-8793-43D8-9D05-97F6C97FEC2A}' />
+    </worksheet>
+    <worksheet name="Category Mix">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>Days in Each CPCB Category, by City</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="VAYU Daily Air Quality" name='federated.vayu' />
+          </datasources>
+
+          <datasource-dependencies datasource='federated.vayu'>
+            <column caption="City" datatype='string' name='[city]' role='dimension' type='nominal' />
+            <column caption="City-Days Observed" datatype='integer' default-format='n#,##0' name='[Calc_Days]' role='measure' type='quantitative'><calculation class='tableau' formula="COUNT([day_id])" /></column>
+            <column caption="AQI Category" datatype='string' name='[aqi_category]' role='dimension' type='nominal' />
+            <column caption="Date" datatype='date' name='[date]' role='dimension' type='ordinal' />
+            <column caption="Season" datatype='string' name='[season]' role='dimension' type='nominal' />
+            <column-instance column='[city]' derivation='None' name='[none:city:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_Days]' derivation='User' name='[usr:Calc_Days:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[aqi_category]' derivation='None' name='[none:aqi_category:nk]' pivot='key' type='nominal' />
+            <column-instance column='[date]' derivation='Year' name='[yr:date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[season]' derivation='None' name='[none:season:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.vayu].[none:city:nk]' filter-group='2'>
+            <groupfilter function='level-members' level='[none:city:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[yr:date:ok]' filter-group='3'>
+            <groupfilter function='level-members' level='[yr:date:ok]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:season:nk]' filter-group='4'>
+            <groupfilter function='level-members' level='[none:season:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:aqi_category:nk]' filter-group='5'>
+            <groupfilter function='level-members' level='[none:aqi_category:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <computed-sort column='[federated.vayu].[none:city:nk]' direction='DESC' using='[federated.vayu].[usr:Calc_Days:qk]' />
+          <manual-sort column='[federated.vayu].[none:aqi_category:nk]' direction='ASC'><dictionary><bucket>&quot;Good&quot;</bucket><bucket>&quot;Satisfactory&quot;</bucket><bucket>&quot;Moderate&quot;</bucket><bucket>&quot;Poor&quot;</bucket><bucket>&quot;Very Poor&quot;</bucket><bucket>&quot;Severe&quot;</bucket></dictionary></manual-sort>
+          <slices>
+            <column>[federated.vayu].[none:city:nk]</column>
+            <column>[federated.vayu].[yr:date:ok]</column>
+            <column>[federated.vayu].[none:season:nk]</column>
+            <column>[federated.vayu].[none:aqi_category:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.vayu].[none:aqi_category:nk]' />
+            </encodings>
+            <style>
+              
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.vayu].[none:city:nk]</rows>
+        <cols>[federated.vayu].[usr:Calc_Days:qk]</cols>
+      </table>
+      <simple-id uuid='{9BCF3518-86F5-4AEE-80DF-511068CECFE7}' />
+    </worksheet>
+    <worksheet name="Monthly Trend">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>Monthly Average AQI: Delhi-NCR vs Other Cities</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="VAYU Daily Air Quality" name='federated.vayu' />
+          </datasources>
+
+          <datasource-dependencies datasource='federated.vayu'>
+            <column caption="Avg AQI" datatype='real' default-format='n#,##0' name='[Calc_AvgAQI]' role='measure' type='quantitative'><calculation class='tableau' formula="AVG([aqi])" /></column>
+            <column caption="Date" datatype='date' name='[date]' role='dimension' type='ordinal' />
+            <column caption="Region" datatype='string' name='[Calc_NCR]' role='dimension' type='nominal'><calculation class='tableau' formula="IF [grap_region] = 1 THEN 'Delhi-NCR (GRAP)' ELSE 'Other cities' END" /></column>
+            <column caption="City" datatype='string' name='[city]' role='dimension' type='nominal' />
+            <column caption="Season" datatype='string' name='[season]' role='dimension' type='nominal' />
+            <column caption="AQI Category" datatype='string' name='[aqi_category]' role='dimension' type='nominal' />
+            <column-instance column='[Calc_AvgAQI]' derivation='User' name='[usr:Calc_AvgAQI:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[date]' derivation='Month-Trunc' name='[tmn:date:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calc_NCR]' derivation='None' name='[none:Calc_NCR:nk]' pivot='key' type='nominal' />
+            <column-instance column='[city]' derivation='None' name='[none:city:nk]' pivot='key' type='nominal' />
+            <column-instance column='[date]' derivation='Year' name='[yr:date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[season]' derivation='None' name='[none:season:nk]' pivot='key' type='nominal' />
+            <column-instance column='[aqi_category]' derivation='None' name='[none:aqi_category:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.vayu].[none:city:nk]' filter-group='2'>
+            <groupfilter function='level-members' level='[none:city:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[yr:date:ok]' filter-group='3'>
+            <groupfilter function='level-members' level='[yr:date:ok]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:season:nk]' filter-group='4'>
+            <groupfilter function='level-members' level='[none:season:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:aqi_category:nk]' filter-group='5'>
+            <groupfilter function='level-members' level='[none:aqi_category:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+
+          <slices>
+            <column>[federated.vayu].[none:city:nk]</column>
+            <column>[federated.vayu].[yr:date:ok]</column>
+            <column>[federated.vayu].[none:season:nk]</column>
+            <column>[federated.vayu].[none:aqi_category:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+            <encodings>
+              <color column='[federated.vayu].[none:Calc_NCR:nk]' />
+            </encodings>
+            <style>
+              
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.vayu].[usr:Calc_AvgAQI:qk]</rows>
+        <cols>[federated.vayu].[tmn:date:qk]</cols>
+      </table>
+      <simple-id uuid='{D6552308-A1D3-4338-AF79-DD0B81386874}' />
+    </worksheet>
+    <worksheet name="Season x City Heatmap">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>Average AQI by City and Season</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="VAYU Daily Air Quality" name='federated.vayu' />
+          </datasources>
+
+          <datasource-dependencies datasource='federated.vayu'>
+            <column caption="City" datatype='string' name='[city]' role='dimension' type='nominal' />
+            <column caption="Season" datatype='string' name='[season]' role='dimension' type='nominal' />
+            <column caption="Avg AQI" datatype='real' default-format='n#,##0' name='[Calc_AvgAQI]' role='measure' type='quantitative'><calculation class='tableau' formula="AVG([aqi])" /></column>
+            <column caption="Date" datatype='date' name='[date]' role='dimension' type='ordinal' />
+            <column caption="AQI Category" datatype='string' name='[aqi_category]' role='dimension' type='nominal' />
+            <column-instance column='[city]' derivation='None' name='[none:city:nk]' pivot='key' type='nominal' />
+            <column-instance column='[season]' derivation='None' name='[none:season:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_AvgAQI]' derivation='User' name='[usr:Calc_AvgAQI:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[date]' derivation='Year' name='[yr:date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[aqi_category]' derivation='None' name='[none:aqi_category:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.vayu].[none:city:nk]' filter-group='2'>
+            <groupfilter function='level-members' level='[none:city:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[yr:date:ok]' filter-group='3'>
+            <groupfilter function='level-members' level='[yr:date:ok]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:season:nk]' filter-group='4'>
+            <groupfilter function='level-members' level='[none:season:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:aqi_category:nk]' filter-group='5'>
+            <groupfilter function='level-members' level='[none:aqi_category:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <manual-sort column='[federated.vayu].[none:season:nk]' direction='ASC'><dictionary><bucket>&quot;Winter&quot;</bucket><bucket>&quot;Summer&quot;</bucket><bucket>&quot;Monsoon&quot;</bucket><bucket>&quot;Post-Monsoon&quot;</bucket></dictionary></manual-sort>
+          <computed-sort column='[federated.vayu].[none:city:nk]' direction='DESC' using='[federated.vayu].[usr:Calc_AvgAQI:qk]' />
+          <slices>
+            <column>[federated.vayu].[none:city:nk]</column>
+            <column>[federated.vayu].[yr:date:ok]</column>
+            <column>[federated.vayu].[none:season:nk]</column>
+            <column>[federated.vayu].[none:aqi_category:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Square' />
+            <encodings>
+              <color column='[federated.vayu].[usr:Calc_AvgAQI:qk]' />
+              <text column='[federated.vayu].[usr:Calc_AvgAQI:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.vayu].[none:city:nk]</rows>
+        <cols>[federated.vayu].[none:season:nk]</cols>
+      </table>
+      <simple-id uuid='{001851A3-9837-435C-9A0B-88B86950EC53}' />
+    </worksheet>
+    <worksheet name="Month Profile">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>Average AQI by Calendar Month</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="VAYU Daily Air Quality" name='federated.vayu' />
+          </datasources>
+
+          <datasource-dependencies datasource='federated.vayu'>
+            <column caption="Avg AQI" datatype='real' default-format='n#,##0' name='[Calc_AvgAQI]' role='measure' type='quantitative'><calculation class='tableau' formula="AVG([aqi])" /></column>
+            <column caption="Month" datatype='string' name='[month_name]' role='dimension' type='nominal' />
+            <column caption="City" datatype='string' name='[city]' role='dimension' type='nominal' />
+            <column caption="Date" datatype='date' name='[date]' role='dimension' type='ordinal' />
+            <column caption="Season" datatype='string' name='[season]' role='dimension' type='nominal' />
+            <column caption="AQI Category" datatype='string' name='[aqi_category]' role='dimension' type='nominal' />
+            <column-instance column='[Calc_AvgAQI]' derivation='User' name='[usr:Calc_AvgAQI:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[month_name]' derivation='None' name='[none:month_name:nk]' pivot='key' type='nominal' />
+            <column-instance column='[city]' derivation='None' name='[none:city:nk]' pivot='key' type='nominal' />
+            <column-instance column='[date]' derivation='Year' name='[yr:date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[season]' derivation='None' name='[none:season:nk]' pivot='key' type='nominal' />
+            <column-instance column='[aqi_category]' derivation='None' name='[none:aqi_category:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.vayu].[none:city:nk]' filter-group='2'>
+            <groupfilter function='level-members' level='[none:city:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[yr:date:ok]' filter-group='3'>
+            <groupfilter function='level-members' level='[yr:date:ok]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:season:nk]' filter-group='4'>
+            <groupfilter function='level-members' level='[none:season:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:aqi_category:nk]' filter-group='5'>
+            <groupfilter function='level-members' level='[none:aqi_category:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <manual-sort column='[federated.vayu].[none:month_name:nk]' direction='ASC'><dictionary><bucket>&quot;Jan&quot;</bucket><bucket>&quot;Feb&quot;</bucket><bucket>&quot;Mar&quot;</bucket><bucket>&quot;Apr&quot;</bucket><bucket>&quot;May&quot;</bucket><bucket>&quot;Jun&quot;</bucket><bucket>&quot;Jul&quot;</bucket><bucket>&quot;Aug&quot;</bucket><bucket>&quot;Sep&quot;</bucket><bucket>&quot;Oct&quot;</bucket><bucket>&quot;Nov&quot;</bucket><bucket>&quot;Dec&quot;</bucket></dictionary></manual-sort>
+          <slices>
+            <column>[federated.vayu].[none:city:nk]</column>
+            <column>[federated.vayu].[yr:date:ok]</column>
+            <column>[federated.vayu].[none:season:nk]</column>
+            <column>[federated.vayu].[none:aqi_category:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.vayu].[usr:Calc_AvgAQI:qk]' />
+            </encodings>
+            <style>
+              
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.vayu].[usr:Calc_AvgAQI:qk]</rows>
+        <cols>[federated.vayu].[none:month_name:nk]</cols>
+      </table>
+      <simple-id uuid='{B4F735E3-E804-4E12-99DC-172F57FFBFF2}' />
+    </worksheet>
+    <worksheet name="Dust Effect by Season">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>AQI Points Added by PM10 (Dust) — Summer Dust vs Winter Smoke</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="VAYU Daily Air Quality" name='federated.vayu' />
+          </datasources>
+
+          <datasource-dependencies datasource='federated.vayu'>
+            <column caption="Season" datatype='string' name='[season]' role='dimension' type='nominal' />
+            <column caption="Dust Effect (AQI points)" datatype='real' default-format='n#,##0.0' name='[Calc_DustEffect]' role='measure' type='quantitative'><calculation class='tableau' formula="AVG([aqi]) - AVG([aqi_ex_pm10])" /></column>
+            <column caption="City" datatype='string' name='[city]' role='dimension' type='nominal' />
+            <column caption="Date" datatype='date' name='[date]' role='dimension' type='ordinal' />
+            <column caption="AQI Category" datatype='string' name='[aqi_category]' role='dimension' type='nominal' />
+            <column-instance column='[season]' derivation='None' name='[none:season:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_DustEffect]' derivation='User' name='[usr:Calc_DustEffect:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[city]' derivation='None' name='[none:city:nk]' pivot='key' type='nominal' />
+            <column-instance column='[date]' derivation='Year' name='[yr:date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[aqi_category]' derivation='None' name='[none:aqi_category:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.vayu].[none:city:nk]' filter-group='2'>
+            <groupfilter function='level-members' level='[none:city:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[yr:date:ok]' filter-group='3'>
+            <groupfilter function='level-members' level='[yr:date:ok]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:season:nk]' filter-group='4'>
+            <groupfilter function='level-members' level='[none:season:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:aqi_category:nk]' filter-group='5'>
+            <groupfilter function='level-members' level='[none:aqi_category:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <manual-sort column='[federated.vayu].[none:season:nk]' direction='ASC'><dictionary><bucket>&quot;Winter&quot;</bucket><bucket>&quot;Summer&quot;</bucket><bucket>&quot;Monsoon&quot;</bucket><bucket>&quot;Post-Monsoon&quot;</bucket></dictionary></manual-sort>
+          <slices>
+            <column>[federated.vayu].[none:city:nk]</column>
+            <column>[federated.vayu].[yr:date:ok]</column>
+            <column>[federated.vayu].[none:season:nk]</column>
+            <column>[federated.vayu].[none:aqi_category:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.vayu].[usr:Calc_DustEffect:qk]' />
+              <text column='[federated.vayu].[usr:Calc_DustEffect:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.vayu].[none:season:nk]</rows>
+        <cols>[federated.vayu].[usr:Calc_DustEffect:qk]</cols>
+      </table>
+      <simple-id uuid='{B0D1CAF7-5F78-480E-B0F6-6386A7794C7C}' />
+    </worksheet>
+    <worksheet name="Dust Days by City">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>Days When Dust (PM10) Set the AQI</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="VAYU Daily Air Quality" name='federated.vayu' />
+          </datasources>
+
+          <datasource-dependencies datasource='federated.vayu'>
+            <column caption="City" datatype='string' name='[city]' role='dimension' type='nominal' />
+            <column caption="Dust-dominated Days" datatype='integer' default-format='n#,##0' name='[Calc_DustDays]' role='measure' type='quantitative'><calculation class='tableau' formula="SUM([is_dust_dominated])" /></column>
+            <column caption="Date" datatype='date' name='[date]' role='dimension' type='ordinal' />
+            <column caption="Season" datatype='string' name='[season]' role='dimension' type='nominal' />
+            <column caption="AQI Category" datatype='string' name='[aqi_category]' role='dimension' type='nominal' />
+            <column-instance column='[city]' derivation='None' name='[none:city:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_DustDays]' derivation='User' name='[usr:Calc_DustDays:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[date]' derivation='Year' name='[yr:date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[season]' derivation='None' name='[none:season:nk]' pivot='key' type='nominal' />
+            <column-instance column='[aqi_category]' derivation='None' name='[none:aqi_category:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.vayu].[none:city:nk]' filter-group='2'>
+            <groupfilter function='level-members' level='[none:city:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[yr:date:ok]' filter-group='3'>
+            <groupfilter function='level-members' level='[yr:date:ok]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:season:nk]' filter-group='4'>
+            <groupfilter function='level-members' level='[none:season:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:aqi_category:nk]' filter-group='5'>
+            <groupfilter function='level-members' level='[none:aqi_category:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <computed-sort column='[federated.vayu].[none:city:nk]' direction='DESC' using='[federated.vayu].[usr:Calc_DustDays:qk]' />
+          <slices>
+            <column>[federated.vayu].[none:city:nk]</column>
+            <column>[federated.vayu].[yr:date:ok]</column>
+            <column>[federated.vayu].[none:season:nk]</column>
+            <column>[federated.vayu].[none:aqi_category:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <text column='[federated.vayu].[usr:Calc_DustDays:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.vayu].[none:city:nk]</rows>
+        <cols>[federated.vayu].[usr:Calc_DustDays:qk]</cols>
+      </table>
+      <simple-id uuid='{A3C2F1D9-6F13-470C-AF4E-437F9F41AB5C}' />
+    </worksheet>
+    <worksheet name="Dominant Pollutant">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>Which Pollutant Sets the AQI? (days, by city)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="VAYU Daily Air Quality" name='federated.vayu' />
+          </datasources>
+
+          <datasource-dependencies datasource='federated.vayu'>
+            <column caption="City" datatype='string' name='[city]' role='dimension' type='nominal' />
+            <column caption="City-Days Observed" datatype='integer' default-format='n#,##0' name='[Calc_Days]' role='measure' type='quantitative'><calculation class='tableau' formula="COUNT([day_id])" /></column>
+            <column caption="Dominant Pollutant" datatype='string' name='[dominant_pollutant]' role='dimension' type='nominal' />
+            <column caption="Date" datatype='date' name='[date]' role='dimension' type='ordinal' />
+            <column caption="Season" datatype='string' name='[season]' role='dimension' type='nominal' />
+            <column caption="AQI Category" datatype='string' name='[aqi_category]' role='dimension' type='nominal' />
+            <column-instance column='[city]' derivation='None' name='[none:city:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_Days]' derivation='User' name='[usr:Calc_Days:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[dominant_pollutant]' derivation='None' name='[none:dominant_pollutant:nk]' pivot='key' type='nominal' />
+            <column-instance column='[date]' derivation='Year' name='[yr:date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[season]' derivation='None' name='[none:season:nk]' pivot='key' type='nominal' />
+            <column-instance column='[aqi_category]' derivation='None' name='[none:aqi_category:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.vayu].[none:city:nk]' filter-group='2'>
+            <groupfilter function='level-members' level='[none:city:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[yr:date:ok]' filter-group='3'>
+            <groupfilter function='level-members' level='[yr:date:ok]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:season:nk]' filter-group='4'>
+            <groupfilter function='level-members' level='[none:season:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:aqi_category:nk]' filter-group='5'>
+            <groupfilter function='level-members' level='[none:aqi_category:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <computed-sort column='[federated.vayu].[none:city:nk]' direction='DESC' using='[federated.vayu].[usr:Calc_Days:qk]' />
+          <slices>
+            <column>[federated.vayu].[none:city:nk]</column>
+            <column>[federated.vayu].[yr:date:ok]</column>
+            <column>[federated.vayu].[none:season:nk]</column>
+            <column>[federated.vayu].[none:aqi_category:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.vayu].[none:dominant_pollutant:nk]' />
+            </encodings>
+            <style>
+              
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.vayu].[none:city:nk]</rows>
+        <cols>[federated.vayu].[usr:Calc_Days:qk]</cols>
+      </table>
+      <simple-id uuid='{86D54ACD-13FE-4803-94EF-EA35735AF547}' />
+    </worksheet>
+    <worksheet name="PM25 by City">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>Average PM2.5 (µg/m³) — WHO annual guideline 5, India NAAQS 40</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="VAYU Daily Air Quality" name='federated.vayu' />
+          </datasources>
+
+          <datasource-dependencies datasource='federated.vayu'>
+            <column caption="City" datatype='string' name='[city]' role='dimension' type='nominal' />
+            <column caption="Avg PM2.5" datatype='real' default-format='n#,##0.0' name='[Calc_AvgPM25]' role='measure' type='quantitative'><calculation class='tableau' formula="AVG([pm25_avg])" /></column>
+            <column caption="Date" datatype='date' name='[date]' role='dimension' type='ordinal' />
+            <column caption="Season" datatype='string' name='[season]' role='dimension' type='nominal' />
+            <column caption="AQI Category" datatype='string' name='[aqi_category]' role='dimension' type='nominal' />
+            <column-instance column='[city]' derivation='None' name='[none:city:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_AvgPM25]' derivation='User' name='[usr:Calc_AvgPM25:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[date]' derivation='Year' name='[yr:date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[season]' derivation='None' name='[none:season:nk]' pivot='key' type='nominal' />
+            <column-instance column='[aqi_category]' derivation='None' name='[none:aqi_category:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.vayu].[none:city:nk]' filter-group='2'>
+            <groupfilter function='level-members' level='[none:city:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[yr:date:ok]' filter-group='3'>
+            <groupfilter function='level-members' level='[yr:date:ok]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:season:nk]' filter-group='4'>
+            <groupfilter function='level-members' level='[none:season:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:aqi_category:nk]' filter-group='5'>
+            <groupfilter function='level-members' level='[none:aqi_category:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <computed-sort column='[federated.vayu].[none:city:nk]' direction='DESC' using='[federated.vayu].[usr:Calc_AvgPM25:qk]' />
+          <slices>
+            <column>[federated.vayu].[none:city:nk]</column>
+            <column>[federated.vayu].[yr:date:ok]</column>
+            <column>[federated.vayu].[none:season:nk]</column>
+            <column>[federated.vayu].[none:aqi_category:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.vayu].[usr:Calc_AvgPM25:qk]' />
+              <text column='[federated.vayu].[usr:Calc_AvgPM25:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.vayu].[none:city:nk]</rows>
+        <cols>[federated.vayu].[usr:Calc_AvgPM25:qk]</cols>
+      </table>
+      <simple-id uuid='{AEBE6E49-DA34-4EA5-9F91-6BEDF6783A83}' />
+    </worksheet>
+    <worksheet name="Ventilation vs AQI">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>Stagnant Air Means Worse AQI (ventilation = mixing height × wind)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="VAYU Daily Air Quality" name='federated.vayu' />
+          </datasources>
+
+          <datasource-dependencies datasource='federated.vayu'>
+            <column caption="Ventilation Band" datatype='string' name='[Calc_Vent]' role='dimension' type='nominal'><calculation class='tableau' formula="IF [blh_avg] * [wind_avg] &lt; 2500 THEN '1 Stagnant' ELSEIF [blh_avg] * [wind_avg] &lt; 5000 THEN '2 Low' ELSEIF [blh_avg] * [wind_avg] &lt; 8000 THEN '3 Moderate' ELSE '4 Well-ventilated' END" /></column>
+            <column caption="Avg AQI" datatype='real' default-format='n#,##0' name='[Calc_AvgAQI]' role='measure' type='quantitative'><calculation class='tableau' formula="AVG([aqi])" /></column>
+            <column caption="City" datatype='string' name='[city]' role='dimension' type='nominal' />
+            <column caption="Date" datatype='date' name='[date]' role='dimension' type='ordinal' />
+            <column caption="Season" datatype='string' name='[season]' role='dimension' type='nominal' />
+            <column caption="AQI Category" datatype='string' name='[aqi_category]' role='dimension' type='nominal' />
+            <column-instance column='[Calc_Vent]' derivation='None' name='[none:Calc_Vent:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_AvgAQI]' derivation='User' name='[usr:Calc_AvgAQI:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[city]' derivation='None' name='[none:city:nk]' pivot='key' type='nominal' />
+            <column-instance column='[date]' derivation='Year' name='[yr:date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[season]' derivation='None' name='[none:season:nk]' pivot='key' type='nominal' />
+            <column-instance column='[aqi_category]' derivation='None' name='[none:aqi_category:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.vayu].[none:city:nk]' filter-group='2'>
+            <groupfilter function='level-members' level='[none:city:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[yr:date:ok]' filter-group='3'>
+            <groupfilter function='level-members' level='[yr:date:ok]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:season:nk]' filter-group='4'>
+            <groupfilter function='level-members' level='[none:season:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:aqi_category:nk]' filter-group='5'>
+            <groupfilter function='level-members' level='[none:aqi_category:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+
+          <slices>
+            <column>[federated.vayu].[none:city:nk]</column>
+            <column>[federated.vayu].[yr:date:ok]</column>
+            <column>[federated.vayu].[none:season:nk]</column>
+            <column>[federated.vayu].[none:aqi_category:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.vayu].[usr:Calc_AvgAQI:qk]' />
+              <text column='[federated.vayu].[usr:Calc_AvgAQI:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.vayu].[none:Calc_Vent:nk]</rows>
+        <cols>[federated.vayu].[usr:Calc_AvgAQI:qk]</cols>
+      </table>
+      <simple-id uuid='{2FD9C018-EE1C-4892-9997-B61F0242D15A}' />
+    </worksheet>
+    <worksheet name="Wind vs AQI">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>City Average: Wind Speed vs AQI</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="VAYU Daily Air Quality" name='federated.vayu' />
+          </datasources>
+
+          <datasource-dependencies datasource='federated.vayu'>
+            <column caption="Avg AQI" datatype='real' default-format='n#,##0' name='[Calc_AvgAQI]' role='measure' type='quantitative'><calculation class='tableau' formula="AVG([aqi])" /></column>
+            <column caption="Wind Speed" datatype='real' name='[wind_avg]' role='measure' type='quantitative' />
+            <column caption="City" datatype='string' name='[city]' role='dimension' type='nominal' />
+            <column caption="Region" datatype='string' name='[Calc_NCR]' role='dimension' type='nominal'><calculation class='tableau' formula="IF [grap_region] = 1 THEN 'Delhi-NCR (GRAP)' ELSE 'Other cities' END" /></column>
+            <column caption="Date" datatype='date' name='[date]' role='dimension' type='ordinal' />
+            <column caption="Season" datatype='string' name='[season]' role='dimension' type='nominal' />
+            <column caption="AQI Category" datatype='string' name='[aqi_category]' role='dimension' type='nominal' />
+            <column-instance column='[Calc_AvgAQI]' derivation='User' name='[usr:Calc_AvgAQI:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[wind_avg]' derivation='Avg' name='[avg:wind_avg:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[city]' derivation='None' name='[none:city:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_NCR]' derivation='None' name='[none:Calc_NCR:nk]' pivot='key' type='nominal' />
+            <column-instance column='[date]' derivation='Year' name='[yr:date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[season]' derivation='None' name='[none:season:nk]' pivot='key' type='nominal' />
+            <column-instance column='[aqi_category]' derivation='None' name='[none:aqi_category:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.vayu].[none:city:nk]' filter-group='2'>
+            <groupfilter function='level-members' level='[none:city:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[yr:date:ok]' filter-group='3'>
+            <groupfilter function='level-members' level='[yr:date:ok]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:season:nk]' filter-group='4'>
+            <groupfilter function='level-members' level='[none:season:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:aqi_category:nk]' filter-group='5'>
+            <groupfilter function='level-members' level='[none:aqi_category:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+
+          <slices>
+            <column>[federated.vayu].[none:city:nk]</column>
+            <column>[federated.vayu].[yr:date:ok]</column>
+            <column>[federated.vayu].[none:season:nk]</column>
+            <column>[federated.vayu].[none:aqi_category:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Circle' />
+            <encodings>
+              <lod column='[federated.vayu].[none:city:nk]' />
+              <text column='[federated.vayu].[none:city:nk]' />
+              <color column='[federated.vayu].[none:Calc_NCR:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.vayu].[usr:Calc_AvgAQI:qk]</rows>
+        <cols>[federated.vayu].[avg:wind_avg:qk]</cols>
+      </table>
+      <simple-id uuid='{45BC14CF-9C31-46D6-B395-4B310AD8C251}' />
+    </worksheet>
+    <worksheet name="AQI Map">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>Air Quality Map (colour = avg AQI, size = share of days above WHO limit)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="VAYU Daily Air Quality" name='federated.vayu' />
+          </datasources>
+          <mapsources>
+            <mapsource name='Tableau' />
+          </mapsources>
+          <datasource-dependencies datasource='federated.vayu'>
+            <column caption="Latitude" datatype='real' name='[latitude]' role='measure' semantic-role='[Geographical].[Latitude]' type='quantitative' />
+            <column caption="Longitude" datatype='real' name='[longitude]' role='measure' semantic-role='[Geographical].[Longitude]' type='quantitative' />
+            <column caption="Avg AQI" datatype='real' default-format='n#,##0' name='[Calc_AvgAQI]' role='measure' type='quantitative'><calculation class='tableau' formula="AVG([aqi])" /></column>
+            <column caption="% Days Above WHO PM2.5" datatype='real' default-format='p0%' name='[Calc_PctWHO]' role='measure' type='quantitative'><calculation class='tableau' formula="SUM([exceeds_who_pm25]) / COUNT([day_id])" /></column>
+            <column caption="City" datatype='string' name='[city]' role='dimension' type='nominal' />
+            <column caption="Avg PM2.5" datatype='real' default-format='n#,##0.0' name='[Calc_AvgPM25]' role='measure' type='quantitative'><calculation class='tableau' formula="AVG([pm25_avg])" /></column>
+            <column caption="Severe Days" datatype='integer' default-format='n#,##0' name='[Calc_SevereDays]' role='measure' type='quantitative'><calculation class='tableau' formula="SUM([is_severe])" /></column>
+            <column caption="Date" datatype='date' name='[date]' role='dimension' type='ordinal' />
+            <column caption="Season" datatype='string' name='[season]' role='dimension' type='nominal' />
+            <column caption="AQI Category" datatype='string' name='[aqi_category]' role='dimension' type='nominal' />
+            <column-instance column='[latitude]' derivation='Avg' name='[avg:latitude:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[longitude]' derivation='Avg' name='[avg:longitude:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calc_AvgAQI]' derivation='User' name='[usr:Calc_AvgAQI:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calc_PctWHO]' derivation='User' name='[usr:Calc_PctWHO:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[city]' derivation='None' name='[none:city:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_AvgPM25]' derivation='User' name='[usr:Calc_AvgPM25:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calc_SevereDays]' derivation='User' name='[usr:Calc_SevereDays:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[date]' derivation='Year' name='[yr:date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[season]' derivation='None' name='[none:season:nk]' pivot='key' type='nominal' />
+            <column-instance column='[aqi_category]' derivation='None' name='[none:aqi_category:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.vayu].[none:city:nk]' filter-group='2'>
+            <groupfilter function='level-members' level='[none:city:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[yr:date:ok]' filter-group='3'>
+            <groupfilter function='level-members' level='[yr:date:ok]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:season:nk]' filter-group='4'>
+            <groupfilter function='level-members' level='[none:season:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:aqi_category:nk]' filter-group='5'>
+            <groupfilter function='level-members' level='[none:aqi_category:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+
+          <slices>
+            <column>[federated.vayu].[none:city:nk]</column>
+            <column>[federated.vayu].[yr:date:ok]</column>
+            <column>[federated.vayu].[none:season:nk]</column>
+            <column>[federated.vayu].[none:aqi_category:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Circle' />
+            <encodings>
+              <color column='[federated.vayu].[usr:Calc_AvgAQI:qk]' />
+              <size column='[federated.vayu].[usr:Calc_PctWHO:qk]' />
+              <lod column='[federated.vayu].[none:city:nk]' />
+              <text column='[federated.vayu].[none:city:nk]' />
+              <tooltip column='[federated.vayu].[usr:Calc_AvgPM25:qk]' />
+              <tooltip column='[federated.vayu].[usr:Calc_SevereDays:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /><format attr='size' value='3.5' /><format attr='mark-transparency' value='210' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.vayu].[avg:latitude:qk]</rows>
+        <cols>[federated.vayu].[avg:longitude:qk]</cols>
+      </table>
+      <simple-id uuid='{972A455B-A9B2-4654-A0A3-393D5BF24379}' />
+    </worksheet>
+    <worksheet name="WHO Exceedance">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>% of Days Above WHO 24-h PM2.5 Limit (colour = avg PM2.5) — click to filter</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="VAYU Daily Air Quality" name='federated.vayu' />
+          </datasources>
+
+          <datasource-dependencies datasource='federated.vayu'>
+            <column caption="City" datatype='string' name='[city]' role='dimension' type='nominal' />
+            <column caption="% Days Above WHO PM2.5" datatype='real' default-format='p0%' name='[Calc_PctWHO]' role='measure' type='quantitative'><calculation class='tableau' formula="SUM([exceeds_who_pm25]) / COUNT([day_id])" /></column>
+            <column caption="Avg PM2.5" datatype='real' default-format='n#,##0.0' name='[Calc_AvgPM25]' role='measure' type='quantitative'><calculation class='tableau' formula="AVG([pm25_avg])" /></column>
+            <column caption="Date" datatype='date' name='[date]' role='dimension' type='ordinal' />
+            <column caption="Season" datatype='string' name='[season]' role='dimension' type='nominal' />
+            <column caption="AQI Category" datatype='string' name='[aqi_category]' role='dimension' type='nominal' />
+            <column-instance column='[city]' derivation='None' name='[none:city:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_PctWHO]' derivation='User' name='[usr:Calc_PctWHO:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calc_AvgPM25]' derivation='User' name='[usr:Calc_AvgPM25:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[date]' derivation='Year' name='[yr:date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[season]' derivation='None' name='[none:season:nk]' pivot='key' type='nominal' />
+            <column-instance column='[aqi_category]' derivation='None' name='[none:aqi_category:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.vayu].[none:city:nk]' filter-group='2'>
+            <groupfilter function='level-members' level='[none:city:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[yr:date:ok]' filter-group='3'>
+            <groupfilter function='level-members' level='[yr:date:ok]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:season:nk]' filter-group='4'>
+            <groupfilter function='level-members' level='[none:season:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:aqi_category:nk]' filter-group='5'>
+            <groupfilter function='level-members' level='[none:aqi_category:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <computed-sort column='[federated.vayu].[none:city:nk]' direction='DESC' using='[federated.vayu].[usr:Calc_PctWHO:qk]' />
+          <slices>
+            <column>[federated.vayu].[none:city:nk]</column>
+            <column>[federated.vayu].[yr:date:ok]</column>
+            <column>[federated.vayu].[none:season:nk]</column>
+            <column>[federated.vayu].[none:aqi_category:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.vayu].[usr:Calc_AvgPM25:qk]' />
+              <text column='[federated.vayu].[usr:Calc_PctWHO:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.vayu].[none:city:nk]</rows>
+        <cols>[federated.vayu].[usr:Calc_PctWHO:qk]</cols>
+      </table>
+      <simple-id uuid='{C96FC351-B01C-419F-9B7D-A185756E347C}' />
+    </worksheet>
+    <worksheet name="NAAQS Exceedance">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>% of Days Above India's NAAQS 24-h PM2.5 Limit</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="VAYU Daily Air Quality" name='federated.vayu' />
+          </datasources>
+
+          <datasource-dependencies datasource='federated.vayu'>
+            <column caption="City" datatype='string' name='[city]' role='dimension' type='nominal' />
+            <column caption="% Days Above India NAAQS" datatype='real' default-format='p0.0%' name='[Calc_PctNAAQS]' role='measure' type='quantitative'><calculation class='tableau' formula="SUM([exceeds_naaqs_pm25]) / COUNT([day_id])" /></column>
+            <column caption="Date" datatype='date' name='[date]' role='dimension' type='ordinal' />
+            <column caption="Season" datatype='string' name='[season]' role='dimension' type='nominal' />
+            <column caption="AQI Category" datatype='string' name='[aqi_category]' role='dimension' type='nominal' />
+            <column-instance column='[city]' derivation='None' name='[none:city:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_PctNAAQS]' derivation='User' name='[usr:Calc_PctNAAQS:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[date]' derivation='Year' name='[yr:date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[season]' derivation='None' name='[none:season:nk]' pivot='key' type='nominal' />
+            <column-instance column='[aqi_category]' derivation='None' name='[none:aqi_category:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.vayu].[none:city:nk]' filter-group='2'>
+            <groupfilter function='level-members' level='[none:city:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[yr:date:ok]' filter-group='3'>
+            <groupfilter function='level-members' level='[yr:date:ok]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:season:nk]' filter-group='4'>
+            <groupfilter function='level-members' level='[none:season:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:aqi_category:nk]' filter-group='5'>
+            <groupfilter function='level-members' level='[none:aqi_category:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <computed-sort column='[federated.vayu].[none:city:nk]' direction='DESC' using='[federated.vayu].[usr:Calc_PctNAAQS:qk]' />
+          <slices>
+            <column>[federated.vayu].[none:city:nk]</column>
+            <column>[federated.vayu].[yr:date:ok]</column>
+            <column>[federated.vayu].[none:season:nk]</column>
+            <column>[federated.vayu].[none:aqi_category:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <text column='[federated.vayu].[usr:Calc_PctNAAQS:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.vayu].[none:city:nk]</rows>
+        <cols>[federated.vayu].[usr:Calc_PctNAAQS:qk]</cols>
+      </table>
+      <simple-id uuid='{0EECCE90-F763-462E-BB1B-23E2F840E5A1}' />
+    </worksheet>
+    <worksheet name="Severe Days">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontsize='11'>Severe-AQI Days (401+) by City</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="VAYU Daily Air Quality" name='federated.vayu' />
+          </datasources>
+
+          <datasource-dependencies datasource='federated.vayu'>
+            <column caption="City" datatype='string' name='[city]' role='dimension' type='nominal' />
+            <column caption="Severe Days" datatype='integer' default-format='n#,##0' name='[Calc_SevereDays]' role='measure' type='quantitative'><calculation class='tableau' formula="SUM([is_severe])" /></column>
+            <column caption="AQI Category" datatype='string' name='[aqi_category]' role='dimension' type='nominal' />
+            <column caption="Date" datatype='date' name='[date]' role='dimension' type='ordinal' />
+            <column caption="Season" datatype='string' name='[season]' role='dimension' type='nominal' />
+            <column-instance column='[city]' derivation='None' name='[none:city:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_SevereDays]' derivation='User' name='[usr:Calc_SevereDays:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[aqi_category]' derivation='None' name='[none:aqi_category:nk]' pivot='key' type='nominal' />
+            <column-instance column='[date]' derivation='Year' name='[yr:date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[season]' derivation='None' name='[none:season:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.vayu].[none:city:nk]' filter-group='2'>
+            <groupfilter function='level-members' level='[none:city:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[yr:date:ok]' filter-group='3'>
+            <groupfilter function='level-members' level='[yr:date:ok]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:season:nk]' filter-group='4'>
+            <groupfilter function='level-members' level='[none:season:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.vayu].[none:aqi_category:nk]' filter-group='5'>
+            <groupfilter function='level-members' level='[none:aqi_category:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <computed-sort column='[federated.vayu].[none:city:nk]' direction='DESC' using='[federated.vayu].[usr:Calc_SevereDays:qk]' />
+          <slices>
+            <column>[federated.vayu].[none:city:nk]</column>
+            <column>[federated.vayu].[yr:date:ok]</column>
+            <column>[federated.vayu].[none:season:nk]</column>
+            <column>[federated.vayu].[none:aqi_category:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.vayu].[none:aqi_category:nk]' />
+              <text column='[federated.vayu].[usr:Calc_SevereDays:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'><format attr='mark-labels-show' value='true' /><format attr='mark-labels-cull' value='true' /></style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.vayu].[none:city:nk]</rows>
+        <cols>[federated.vayu].[usr:Calc_SevereDays:qk]</cols>
+      </table>
+      <simple-id uuid='{E33A536B-1EF1-40FA-A0BC-E4C258C65FFB}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="1 Overview">
+      <style />
+      <size maxheight='768' maxwidth='1366' minheight='768' minwidth='1366' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+        <zone x='1143' y='667' w='64286' h='4889' id='11' type-v2='text'>
+          <formatted-text><run bold='true' fontcolor='#1f2d3d' fontsize='20'>Air Quality Overview</run></formatted-text>
+        </zone>
+        <zone x='1143' y='5333' w='64286' h='2889' id='12' type-v2='text'>
+          <formatted-text><run fontcolor='#6b7785' fontsize='10'>VAYU · India urban air quality (CPCB NAQI) · Jan 2023 – Nov 2026 · 12 cities · modelled CAMS/ERA5 data · AQI capped at 500 (CPCB display)</run></formatted-text>
+        </zone>
+        <zone x='71429' y='1333' w='6786' h='5556' id='13' mode='checkdropdown' name="AQI by City" param='[federated.vayu].[none:city:nk]' type-v2='filter' values='relevant' />
+        <zone x='78500' y='1333' w='6786' h='5556' id='14' mode='checkdropdown' name="AQI by City" param='[federated.vayu].[yr:date:ok]' type-v2='filter' values='relevant' />
+        <zone x='85571' y='1333' w='6786' h='5556' id='15' mode='checkdropdown' name="AQI by City" param='[federated.vayu].[none:season:nk]' type-v2='filter' values='relevant' />
+        <zone x='92643' y='1333' w='6786' h='5556' id='16' mode='checkdropdown' name="AQI by City" param='[federated.vayu].[none:aqi_category:nk]' type-v2='filter' values='relevant' />
+        <zone x='1143' y='8889' w='19000' h='10000' id='17' name="KPI Days" show-title='false' />
+        <zone x='20714' y='8889' w='19000' h='10000' id='18' name="KPI Avg AQI" show-title='false' />
+        <zone x='40286' y='8889' w='19000' h='10000' id='19' name="KPI Pct Poor" show-title='false' />
+        <zone x='59857' y='8889' w='19000' h='10000' id='20' name="KPI Severe" show-title='false' />
+        <zone x='79429' y='8889' w='19000' h='10000' id='21' name="KPI Pct WHO" show-title='false' />
+        <zone x='1143' y='20222' w='48571' h='37778' id='22' name="AQI by City" />
+        <zone x='50571' y='20222' w='48286' h='37778' id='23' name="Category Mix" />
+        <zone x='1143' y='59333' w='97714' h='38889' id='24' name="Monthly Trend" />
+        </zone>
+      </zones>
+      <simple-id uuid='{9879F628-0E4C-4BA4-9C8E-313102965E1D}' />
+    </dashboard>
+    <dashboard name="2 Seasons &amp; Dust">
+      <style />
+      <size maxheight='768' maxwidth='1366' minheight='768' minwidth='1366' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+        <zone x='1143' y='667' w='64286' h='4889' id='25' type-v2='text'>
+          <formatted-text><run bold='true' fontcolor='#1f2d3d' fontsize='20'>Seasons &amp; Dust</run></formatted-text>
+        </zone>
+        <zone x='1143' y='5333' w='64286' h='2889' id='26' type-v2='text'>
+          <formatted-text><run fontcolor='#6b7785' fontsize='10'>VAYU · India urban air quality (CPCB NAQI) · Jan 2023 – Nov 2026 · 12 cities · modelled CAMS/ERA5 data · AQI capped at 500 (CPCB display)</run></formatted-text>
+        </zone>
+        <zone x='71429' y='1333' w='6786' h='5556' id='27' mode='checkdropdown' name="Season x City Heatmap" param='[federated.vayu].[none:city:nk]' type-v2='filter' values='relevant' />
+        <zone x='78500' y='1333' w='6786' h='5556' id='28' mode='checkdropdown' name="Season x City Heatmap" param='[federated.vayu].[yr:date:ok]' type-v2='filter' values='relevant' />
+        <zone x='85571' y='1333' w='6786' h='5556' id='29' mode='checkdropdown' name="Season x City Heatmap" param='[federated.vayu].[none:season:nk]' type-v2='filter' values='relevant' />
+        <zone x='92643' y='1333' w='6786' h='5556' id='30' mode='checkdropdown' name="Season x City Heatmap" param='[federated.vayu].[none:aqi_category:nk]' type-v2='filter' values='relevant' />
+        <zone x='1143' y='8889' w='48571' h='44444' id='31' name="Season x City Heatmap" />
+        <zone x='50571' y='8889' w='48286' h='44444' id='32' name="Month Profile" />
+        <zone x='1143' y='54667' w='48571' h='43556' id='33' name="Dust Effect by Season" />
+        <zone x='50571' y='54667' w='48286' h='43556' id='34' name="Dust Days by City" />
+        </zone>
+      </zones>
+      <simple-id uuid='{DA0DC92B-323F-4FDA-95A4-4140A61E3EB8}' />
+    </dashboard>
+    <dashboard name="3 Pollutants &amp; Weather">
+      <style />
+      <size maxheight='768' maxwidth='1366' minheight='768' minwidth='1366' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+        <zone x='1143' y='667' w='64286' h='4889' id='35' type-v2='text'>
+          <formatted-text><run bold='true' fontcolor='#1f2d3d' fontsize='20'>Pollutants &amp; Weather</run></formatted-text>
+        </zone>
+        <zone x='1143' y='5333' w='64286' h='2889' id='36' type-v2='text'>
+          <formatted-text><run fontcolor='#6b7785' fontsize='10'>VAYU · India urban air quality (CPCB NAQI) · Jan 2023 – Nov 2026 · 12 cities · modelled CAMS/ERA5 data · AQI capped at 500 (CPCB display)</run></formatted-text>
+        </zone>
+        <zone x='71429' y='1333' w='6786' h='5556' id='37' mode='checkdropdown' name="Dominant Pollutant" param='[federated.vayu].[none:city:nk]' type-v2='filter' values='relevant' />
+        <zone x='78500' y='1333' w='6786' h='5556' id='38' mode='checkdropdown' name="Dominant Pollutant" param='[federated.vayu].[yr:date:ok]' type-v2='filter' values='relevant' />
+        <zone x='85571' y='1333' w='6786' h='5556' id='39' mode='checkdropdown' name="Dominant Pollutant" param='[federated.vayu].[none:season:nk]' type-v2='filter' values='relevant' />
+        <zone x='92643' y='1333' w='6786' h='5556' id='40' mode='checkdropdown' name="Dominant Pollutant" param='[federated.vayu].[none:aqi_category:nk]' type-v2='filter' values='relevant' />
+        <zone x='1143' y='8889' w='48571' h='44444' id='41' name="Dominant Pollutant" />
+        <zone x='50571' y='8889' w='48286' h='44444' id='42' name="PM25 by City" />
+        <zone x='1143' y='54667' w='48571' h='43556' id='43' name="Ventilation vs AQI" />
+        <zone x='50571' y='54667' w='48286' h='43556' id='44' name="Wind vs AQI" />
+        </zone>
+      </zones>
+      <simple-id uuid='{7DC3BB3E-9EAC-4DBD-9C12-AB27FEFE2156}' />
+    </dashboard>
+    <dashboard name="4 Geography &amp; Health">
+      <style />
+      <size maxheight='768' maxwidth='1366' minheight='768' minwidth='1366' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+        <zone x='1143' y='667' w='64286' h='4889' id='45' type-v2='text'>
+          <formatted-text><run bold='true' fontcolor='#1f2d3d' fontsize='20'>Geography &amp; Health Exposure</run></formatted-text>
+        </zone>
+        <zone x='1143' y='5333' w='64286' h='2889' id='46' type-v2='text'>
+          <formatted-text><run fontcolor='#6b7785' fontsize='10'>VAYU · India urban air quality (CPCB NAQI) · Jan 2023 – Nov 2026 · 12 cities · modelled CAMS/ERA5 data · AQI capped at 500 (CPCB display)</run></formatted-text>
+        </zone>
+        <zone x='71429' y='1333' w='6786' h='5556' id='47' mode='checkdropdown' name="WHO Exceedance" param='[federated.vayu].[none:city:nk]' type-v2='filter' values='relevant' />
+        <zone x='78500' y='1333' w='6786' h='5556' id='48' mode='checkdropdown' name="WHO Exceedance" param='[federated.vayu].[yr:date:ok]' type-v2='filter' values='relevant' />
+        <zone x='85571' y='1333' w='6786' h='5556' id='49' mode='checkdropdown' name="WHO Exceedance" param='[federated.vayu].[none:season:nk]' type-v2='filter' values='relevant' />
+        <zone x='92643' y='1333' w='6786' h='5556' id='50' mode='checkdropdown' name="WHO Exceedance" param='[federated.vayu].[none:aqi_category:nk]' type-v2='filter' values='relevant' />
+        <zone x='1143' y='8889' w='54286' h='89333' id='51' name="AQI Map" />
+        <zone x='56286' y='8889' w='42571' h='31111' id='52' name="WHO Exceedance" />
+        <zone x='56286' y='41333' w='42571' h='27778' id='53' name="NAAQS Exceedance" />
+        <zone x='56286' y='70444' w='42571' h='27778' id='54' name="Severe Days" />
+        </zone>
+      </zones>
+      <simple-id uuid='{A2FD26CD-5B24-43B3-8F19-D68967A55F12}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='dashboard' maximized='true' name="1 Overview">
+      <viewpoints>
+        <viewpoint name="AQI by City"><zoom type='entire-view' /></viewpoint>
+        <viewpoint name="Category Mix"><zoom type='entire-view' /></viewpoint>
+        <viewpoint name="KPI Avg AQI"><zoom type='entire-view' /></viewpoint>
+        <viewpoint name="KPI Days"><zoom type='entire-view' /></viewpoint>
+        <viewpoint name="KPI Pct Poor"><zoom type='entire-view' /></viewpoint>
+        <viewpoint name="KPI Pct WHO"><zoom type='entire-view' /></viewpoint>
+        <viewpoint name="KPI Severe"><zoom type='entire-view' /></viewpoint>
+        <viewpoint name="Monthly Trend"><zoom type='entire-view' /></viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <device-preview selected='Desktop' />
+      <simple-id uuid='{EA0FD4AC-CA77-4FB4-AB82-8839528F1B37}' />
+    </window>
+    <window class='dashboard' name="2 Seasons &amp; Dust">
+      <viewpoints>
+        <viewpoint name="Dust Days by City"><zoom type='entire-view' /></viewpoint>
+        <viewpoint name="Dust Effect by Season"><zoom type='entire-view' /></viewpoint>
+        <viewpoint name="Month Profile"><zoom type='entire-view' /></viewpoint>
+        <viewpoint name="Season x City Heatmap"><zoom type='entire-view' /></viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <device-preview selected='Desktop' />
+      <simple-id uuid='{902DAAC8-6DC4-40A3-A0AC-690B6776ACBB}' />
+    </window>
+    <window class='dashboard' name="3 Pollutants &amp; Weather">
+      <viewpoints>
+        <viewpoint name="Dominant Pollutant"><zoom type='entire-view' /></viewpoint>
+        <viewpoint name="PM25 by City"><zoom type='entire-view' /></viewpoint>
+        <viewpoint name="Ventilation vs AQI"><zoom type='entire-view' /></viewpoint>
+        <viewpoint name="Wind vs AQI"><zoom type='entire-view' /></viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <device-preview selected='Desktop' />
+      <simple-id uuid='{C1C78257-50CD-446D-BCC5-8E1F37D08332}' />
+    </window>
+    <window class='dashboard' name="4 Geography &amp; Health">
+      <viewpoints>
+        <viewpoint name="AQI Map"><zoom type='entire-view' /></viewpoint>
+        <viewpoint name="NAAQS Exceedance"><zoom type='entire-view' /></viewpoint>
+        <viewpoint name="Severe Days"><zoom type='entire-view' /></viewpoint>
+        <viewpoint name="WHO Exceedance"><zoom type='entire-view' /></viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <device-preview selected='Desktop' />
+      <simple-id uuid='{9775B6FE-81AE-4460-BBC9-6F89BCC7D926}' />
+    </window>
+    <window class='worksheet' name="KPI Days">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{DD2FB85C-94F3-46B5-BABD-E1AA64C211FF}' />
+    </window>
+    <window class='worksheet' name="KPI Avg AQI">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{56E55336-EB62-43DC-8425-E82CCEECC5E3}' />
+    </window>
+    <window class='worksheet' name="KPI Pct Poor">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{C8533224-9BBE-4BEB-A240-6F5A09438795}' />
+    </window>
+    <window class='worksheet' name="KPI Severe">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{8429FBE2-307B-4ECA-9CB9-9186271191BA}' />
+    </window>
+    <window class='worksheet' name="KPI Pct WHO">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{792914A0-32C3-4E83-A19C-DBA08457E875}' />
+    </window>
+    <window class='worksheet' name="AQI by City">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{5E60F1B1-5330-4BEC-9ACB-625322EE6E86}' />
+    </window>
+    <window class='worksheet' name="Category Mix">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{DD8A7A11-00C7-48A2-86D9-F2FA8C857F38}' />
+    </window>
+    <window class='worksheet' name="Monthly Trend">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{1482B2B3-3253-4047-96D5-2BC0EA0124ED}' />
+    </window>
+    <window class='worksheet' name="Season x City Heatmap">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{80F24A7E-7404-4FC3-9978-E90078D1F584}' />
+    </window>
+    <window class='worksheet' name="Month Profile">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{0C143B7E-D525-4B7A-876E-E65089D8D441}' />
+    </window>
+    <window class='worksheet' name="Dust Effect by Season">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{B61991B5-95ED-408B-AF35-F339BA562501}' />
+    </window>
+    <window class='worksheet' name="Dust Days by City">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{22687470-42C3-4CFF-9F98-4CCD908F2090}' />
+    </window>
+    <window class='worksheet' name="Dominant Pollutant">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{3D84B6E5-23E8-4967-984F-33CBC0DE5428}' />
+    </window>
+    <window class='worksheet' name="PM25 by City">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{EC6342B0-D424-435E-A6AC-4510421773EB}' />
+    </window>
+    <window class='worksheet' name="Ventilation vs AQI">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{098AF13F-4679-4E63-8920-7A2016AF2F26}' />
+    </window>
+    <window class='worksheet' name="Wind vs AQI">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{D6D7D7AD-FFDD-40E3-B356-8265939FC939}' />
+    </window>
+    <window class='worksheet' name="AQI Map">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{8E6E9DA4-D13A-493D-979D-F3C12FB9ECB9}' />
+    </window>
+    <window class='worksheet' name="WHO Exceedance">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{AA9166C4-12CE-4C0D-A67A-B44AE9316955}' />
+    </window>
+    <window class='worksheet' name="NAAQS Exceedance">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{50A4B54E-AB3B-4D24-B304-7C9496F2A491}' />
+    </window>
+    <window class='worksheet' name="Severe Days">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{EBC0975A-4069-4486-8E1F-6192DAE9E928}' />
+    </window>
+  </windows>
+</workbook>

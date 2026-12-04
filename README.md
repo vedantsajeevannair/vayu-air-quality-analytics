@@ -29,10 +29,33 @@ open reports/dashboard.html
 | **Data quality** | 23 declarative checks (dbt-style `unique` / `not_null` / `accepted_values` / `relationships`, plus domain and range checks). ERROR severity blocks the pipeline. |
 | **Analytics** | Health-exposure marts (WHO 2021 vs India NAAQS), GRAP regulatory-trigger burden, seasonality, and a dust-vs-combustion decomposition. |
 | **Forecasting** | Walk-forward backtested next-day AQI regression **plus a separate exceedance-alert classifier**, then live scoring against the current CAMS/ECMWF forecast. |
-| **Delivery** | Self-contained HTML dashboard (no CDN, works offline) and a `vayu` CLI. |
+| **Delivery** | Interactive **Tableau workbook** (4 dashboards), a self-contained HTML dashboard (no CDN, works offline) and a `vayu` CLI. |
 
 **Scale:** 376,704 hourly observations · 15,696 city-days · 12 cities · 10 states ·
 Jan 2023 – present.
+
+---
+
+## Tableau dashboards
+
+[`tableau/VAYU_Air_Quality_Dashboard.twbx`](tableau/VAYU_Air_Quality_Dashboard.twbx) is a packaged
+Tableau workbook built on a daily, city-level extract of the warehouse
+([`tableau/Data/vayu_daily.csv`](tableau/Data/vayu_daily.csv): 16,812 city-days, 12 cities, AQI capped at 500).
+Open it in Tableau Desktop or Tableau Public (free).
+
+| Dashboard | Sheets |
+|---|---|
+| **1 Overview** | AQI by City · Category Mix · Monthly Trend |
+| **2 Seasons & Dust** | Season x City Heatmap · Month Profile · Dust Effect by Season · Dust Days by City |
+| **3 Pollutants & Weather** | Dominant Pollutant · PM2.5 by City · Ventilation vs AQI · Wind vs AQI |
+| **4 Geography & Health** | AQI Map · WHO Exceedance · NAAQS Exceedance · Severe Days |
+
+The workbook XML is generated from the CSV by
+[`tableau/build_vayu_workbook.py`](tableau/build_vayu_workbook.py):
+
+```bash
+python3 tableau/build_vayu_workbook.py tableau
+```
 
 ---
 
