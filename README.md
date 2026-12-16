@@ -1,40 +1,10 @@
-# VAYU — Urban Air Quality Intelligence
+# VAYU — Urban Air Quality Dashboard
 
-An end-to-end analytics platform for Indian urban air quality: it ingests hourly
-atmospheric-composition and weather data for 12 cities, computes India's official
-**CPCB National Air Quality Index** from raw pollutant concentrations, models the
-health-exposure and regulatory burden, and issues a next-day forecast with
-calibrated exceedance alerts.
-
-Air quality is India's largest environmental health problem, and the operational
-question is not "how bad was last year" — it is **"is tomorrow bad enough to act
-on"**, since GRAP restrictions and school advisories in Delhi-NCR are announced
-the evening before they take effect. This project is built around that decision.
-
-```bash
-pip install -e .
-vayu run          # ingest -> build -> test -> model -> forecast -> report
-open reports/dashboard.html
-```
-
----
-
-## What it does
-
-| Layer | What happens |
-|---|---|
-| **Ingest** | Keyless Open-Meteo APIs — CAMS atmospheric composition (6 pollutants) and ERA5 reanalysis (8 weather variables), hourly, chunked by city-year with retry/backoff and incremental caching to immutable Parquet. |
-| **Warehouse** | DuckDB star schema built by ordered, dependency-numbered `.sql` models: staging → hourly fact → daily fact → dimensional marts. |
-| **Domain logic** | Full CPCB NAQI implementation — six pollutant sub-indices, piecewise-linear breakpoint interpolation, pollutant-specific averaging windows, the ≥3-pollutant publication rule, and the 16:00 IST bulletin convention. |
-| **Data quality** | 23 declarative checks (dbt-style `unique` / `not_null` / `accepted_values` / `relationships`, plus domain and range checks). ERROR severity blocks the pipeline. |
-| **Analytics** | Health-exposure marts (WHO 2021 vs India NAAQS), GRAP regulatory-trigger burden, seasonality, and a dust-vs-combustion decomposition. |
-| **Forecasting** | Walk-forward backtested next-day AQI regression **plus a separate exceedance-alert classifier**, then live scoring against the current CAMS/ECMWF forecast. |
-| **Delivery** | Interactive **Tableau workbook** (4 dashboards), a self-contained HTML dashboard (no CDN, works offline) and a `vayu` CLI. |
-
-**Scale:** 403,776 hourly observations · 16,824 city-days · 12 cities in 11 states and union territories ·
-Jan 2023 – Nov 2026 (latest run).
-
----
+An interactive **Tableau workbook with 4 dashboards** (Overview, Seasons & Dust,
+Pollutants & Weather, Geography & Health) on **16,800+ city-days** of air-quality
+data for **12 Indian cities**. The dashboards track AQI trends, seasonal
+patterns, dominant pollutants and WHO / India NAAQS limit breaches, and show
+that wind-blown dust adds about 70 AQI points to Delhi's summer average.
 
 ## Tableau dashboards
 
@@ -56,6 +26,34 @@ The workbook XML is generated from the CSV by
 ```bash
 python3 tableau/build_vayu_workbook.py tableau
 ```
+
+---
+
+## Behind the dashboards (extra)
+
+The data feeding the workbook comes from a Python + DuckDB pipeline. It also
+includes an experimental next-day AQI forecast, described below.
+
+```bash
+pip install -e .
+vayu run          # ingest -> build -> test -> model -> forecast -> report
+open reports/dashboard.html
+```
+
+### What the pipeline does
+
+| Layer | What happens |
+|---|---|
+| **Ingest** | Keyless Open-Meteo APIs — CAMS atmospheric composition (6 pollutants) and ERA5 reanalysis (8 weather variables), hourly, chunked by city-year with retry/backoff and incremental caching to immutable Parquet. |
+| **Warehouse** | DuckDB star schema built by ordered, dependency-numbered `.sql` models: staging → hourly fact → daily fact → dimensional marts. |
+| **Domain logic** | Full CPCB NAQI implementation — six pollutant sub-indices, piecewise-linear breakpoint interpolation, pollutant-specific averaging windows, the ≥3-pollutant publication rule, and the 16:00 IST bulletin convention. |
+| **Data quality** | 23 declarative checks (dbt-style `unique` / `not_null` / `accepted_values` / `relationships`, plus domain and range checks). ERROR severity blocks the pipeline. |
+| **Analytics** | Health-exposure marts (WHO 2021 vs India NAAQS), GRAP regulatory-trigger burden, seasonality, and a dust-vs-combustion decomposition. |
+| **Forecasting** | Walk-forward backtested next-day AQI regression **plus a separate exceedance-alert classifier**, then live scoring against the current CAMS/ECMWF forecast. |
+| **Delivery** | Interactive **Tableau workbook** (4 dashboards), a self-contained HTML dashboard (no CDN, works offline) and a `vayu` CLI. |
+
+**Scale:** 403,776 hourly observations · 16,824 city-days · 12 cities in 11 states and union territories ·
+Jan 2023 – Nov 2026 (latest run).
 
 ---
 
